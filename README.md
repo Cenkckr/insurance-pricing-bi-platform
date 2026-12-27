@@ -163,8 +163,9 @@ docker compose up -d
 .\.venv\Scripts\ruff.exe check src tests app
 ```
 
-- **Streamlit Community Cloud Deploy:** Uygulama, önceden eğitilmiş artifact yoksa arayüzde tek tıkla **"Hızlı Demo Verisiyle Başlat (Sentetik 2,500 Poliçe)"** butonu sunar; doğrudan GitHub reposundan `app/streamlit_app.py` giriş noktasıyla deploy edilebilir.
-- **GitHub Actions CI:** Her `push`/`PR`'da `ruff`, `pytest` **ve canlı `postgres:16-alpine` service container** üzerinde yıldız şema + 4 SQL KPI görünümü doğrulaması (`.github/workflows/ci.yml`) otomatik çalışır.
+- **Streamlit Community Cloud Deploy (Tek Tık):** Uygulama, önceden eğitilmiş artifact yoksa ilk açılışta otomatik olarak izole `1,200` poliçelik sentetik demo ortamını hazırlar (`bootstrap_cloud_demo`); doğrudan GitHub üzerinden deploy etmek için: **[Deploy to Streamlit Cloud](https://share.streamlit.io/deploy?repository=Cenkckr/insurance-pricing-bi-platform&branch=main&mainModule=app/streamlit_app.py)**
+- **Windows Hızlı Başlatıcı:** Yerelde çift tıklayarak açmak için kök dizindeki `uygulamayi_ac.bat` dosyasını kullanabilirsiniz.
+- **GitHub Actions CI:** Her `push`/`PR`'da `ruff`, `python -m pytest` **ve canlı `postgres:16-alpine` service container** üzerinde yıldız şema + 4 SQL KPI görünümü doğrulaması (`.github/workflows/ci.yml`) otomatik çalışır.
 
 ---
 

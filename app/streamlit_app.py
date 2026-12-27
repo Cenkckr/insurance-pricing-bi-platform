@@ -26,7 +26,7 @@ from src.config import (
     REPORTS_DIR,
     get_database_url,
 )
-from src.pipeline import run_full_pipeline
+from src.pipeline import bootstrap_cloud_demo
 from src.scoring import load_pricing_models, score_policy
 from src.simulator import simulate_tariff_scenario
 
@@ -57,6 +57,11 @@ def _cached_simulator_df(dataset_path_str: str) -> pd.DataFrame:
     return df
 
 
+@st.cache_resource
+def _cached_cloud_demo() -> dict[str, Path | str]:
+    return bootstrap_cloud_demo()
+
+
 def _artifacts_ready() -> tuple[bool, bool]:
     models_ok = all(
         (MODELS_DIR / name).exists()
@@ -78,19 +83,23 @@ def main() -> None:
     )
 
     models_ok, dw_ok = _artifacts_ready()
-    if not models_ok or not dw_ok:
-        st.warning(
-            "Gerekli model veya veri ambarı dosyaları bulunamadı. Yerelde tek komutla boru hattını çalıştırabilirsiniz:\n\n"
-            "```powershell\n"
-            ".\\.venv\\Scripts\\python.exe -m src.pipeline --mode real\n"
-            "```"
+    if models_ok and dw_ok:
+        active_models_dir = MODELS_DIR
+        active_db_url = get_database_url()
+        active_modeling_path = MODELING_DATASET_PATH
+        demo_mode = False
+    else:
+        with st.spinner("İlk açılış demo ortamı hazırlanıyor (sentetik 1,200 poliçe)..."):
+            demo = _cached_cloud_demo()
+        active_models_dir = Path(demo["models_dir"])
+        active_db_url = str(demo["db_url"])
+        active_modeling_path = Path(demo["modeling_path"])
+        demo_mode = True
+        st.info(
+            "**Streamlit Cloud Demo Modu:** Canlı poliçe skorlama, SQL KPI ve What-If simülatörü otomatik üretilmiş "
+            "1,200 poliçelik sentetik demo üzerinde çalışmaktadır. *Model Doğrulama*, *Governance* ve *BI Görselleri* "
+            "ise tam `678,013` poliçelik gerçek `freMTPL2` çalıştırmasının doğrulanmış sonuçlarıdır."
         )
-        if st.button("🚀 Hızlı Demo Verisiyle Başlat (Sentetik 2,500 Poliçe)"):
-            with st.spinner("Sentetik demo veri ambarı, modeller ve görseller hazırlanıyor..."):
-                run_full_pipeline(mode="synthetic", n_synthetic=2500, n_shap=300)
-            st.success("Demo ortamı hazır! Sayfa yenileniyor...")
-            st.rerun()
-        return
 
     # Sidebar Underwriting Profile Inputs
     st.sidebar.header("📋 Poliçe Risk Profili")
@@ -127,7 +136,7 @@ def main() -> None:
         "region_code": region_code,
     }
 
-    views = _cached_dw_views(get_database_url())
+    views = _cached_dw_views(active_db_url)
     port_row = views["vw_portfolio_kpi_summary"].iloc[0]
     portfolio_avg_pp = float(port_row["pure_premium"])
 
@@ -145,7 +154,7 @@ def main() -> None:
     # TAB 1: Live Policy Scoring & Local SHAP
     # ------------------------------------------------------------------
     with tab_score:
-        models = _cached_models(str(MODELS_DIR))
+        models = _cached_models(str(active_models_dir))
         scored = score_policy(
             policy_input=policy_input,
             models=models,
@@ -269,6 +278,8 @@ def main() -> None:
             fig_tr.update_layout(height=420, margin={"l": 10, "r": 10, "t": 40, "b": 20})
             st.plotly_chart(fig_tr, use_container_width=True)
 
+        if demo_mode:
+            st.caption("Kaynak: Otomatik üretilmiş sentetik demo SQLite veri ambarı (1,200 poliçe).")
         st.markdown("#### Power BI Stilinde Yönetici Dashboard Görselleri (`bi/screenshots/`)")
         for shot_name, caption in [
             ("01_executive_kpi_overview.png", "Yönetici KPI Özeti & Aylık Trend"),
@@ -284,8 +295,8 @@ def main() -> None:
     # ------------------------------------------------------------------
     with tab_sim:
         st.subheader("🧮 What-If Tarife & Elastikiyet Simülatörü")
-        if MODELING_DATASET_PATH.exists():
-            sim_df = _cached_simulator_df(str(MODELING_DATASET_PATH))
+        if active_modeling_path.exists():
+            sim_df = _cached_simulator_df(str(active_modeling_path))
             s1, s2, s3, s4, s5 = st.columns(5)
             d10_chg = s1.slider("D10 Risk Dilimi Artışı (%)", -10, 50, 20) / 100.0
             d9_chg = s2.slider("D9 Risk Dilimi Artışı (%)", -10, 40, 10) / 100.0

@@ -117,3 +117,13 @@ Bu dosya; seanslar boyunca tamamlanan kilometre taşlarını, mimari kararları,
   - `sigorta_fiyatlandirma.txt` (public repodan kaldırıldı)
   - `backlog.md`, `backlog-log.md`, `reports/PROGRESS.md`
 - **Bulgular:** İlk CI koşumunda (`#52107600396`) `postgres-integration` **success** geçti, `lint-and-test` yalnızca `pytest`'in `src` paketini bulamaması nedeniyle fail olmuştu (`pyproject.toml` ile düzeltildi).
+
+---
+
+## [2026-12-27 15:32] — Streamlit Community Cloud Sıfır-Tık Auto-Bootstrap & Windows Başlatıcı
+- **Durum:** Tamamlandı
+- **Değişen / Oluşturulan Dosyalar:**
+  - `src/pipeline.py` (`bootstrap_cloud_demo()`), `app/streamlit_app.py` (otomatik cloud demo modu)
+  - `.streamlit/config.toml` (`gatherUsageStats = false`), `uygulamayi_ac.bat` (çift tık başlatıcı)
+  - `tests/test_app_e2e.py` (`test_bootstrap_cloud_demo_isolated`), `README.md` (tek tık deploy linki)
+  - `backlog.md`, `backlog-log.md`, `reports/PROGRESS.md`

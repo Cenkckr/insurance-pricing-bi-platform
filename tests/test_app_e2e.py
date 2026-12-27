@@ -7,7 +7,7 @@ from pathlib import Path
 from streamlit.testing.v1 import AppTest
 
 from src.config import PROJECT_ROOT
-from src.pipeline import run_full_pipeline
+from src.pipeline import bootstrap_cloud_demo, run_full_pipeline
 from src.scoring import load_pricing_models, score_policy
 
 
@@ -73,9 +73,18 @@ def test_full_pipeline_synthetic_end_to_end_isolated(tmp_path: Path) -> None:
     assert scored["local_shap_df"]["abs_shap"].is_monotonic_decreasing
 
 
+def test_bootstrap_cloud_demo_isolated(tmp_path: Path) -> None:
+    demo_dir = tmp_path / "cloud_demo"
+    res = bootstrap_cloud_demo(base_dir=demo_dir, n_synthetic=400, seed=42)
+    assert Path(res["modeling_path"]).exists()
+    assert (demo_dir / "demo_dw.sqlite").exists()
+    assert (Path(res["models_dir"]) / "freq_xgboost.joblib").exists()
+    assert (Path(res["models_dir"]) / "sev_xgboost.joblib").exists()
+
+
 def test_streamlit_app_smoke_renders_without_exception() -> None:
     app_path = PROJECT_ROOT / "app" / "streamlit_app.py"
-    at = AppTest.from_file(str(app_path), default_timeout=30)
+    at = AppTest.from_file(str(app_path), default_timeout=60)
     at.run()
     assert len(at.exception) == 0, f"Streamlit exceptions: {at.exception}"
     assert len(at.title) >= 1

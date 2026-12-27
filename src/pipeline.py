@@ -11,6 +11,7 @@ from src.bi_export import generate_bi_assets
 from src.config import (
     BI_EXPORT_DIR,
     BI_SCREENSHOTS_DIR,
+    DATA_PROCESSED_DIR,
     FIGURES_DIR,
     MODELING_DATASET_PATH,
     MODELS_DIR,
@@ -36,6 +37,7 @@ def run_full_pipeline(
     csv_dir: Path = BI_EXPORT_DIR,
     reports_dir: Path = REPORTS_DIR,
     n_shap: int = 2000,
+    n_cv_splits: int = 5,
     write_tracked_jsons: bool = True,
     seed: int = RANDOM_SEED,
 ) -> dict:
@@ -61,6 +63,7 @@ def run_full_pipeline(
         models_dir=Path(models_dir),
         report_path=reports_dir / "faz2_modeling_report.md",
         metrics_output_path=(reports_dir / "model_metrics.json") if write_tracked_jsons else None,
+        n_cv_splits=n_cv_splits,
         seed=seed,
     )
     shap_summary = generate_xai_artifacts(
@@ -98,6 +101,54 @@ def run_full_pipeline(
         "shap_summary": shap_summary,
         "governance_summary": governance_summary,
         "bi_csv_counts": bi_counts,
+    }
+
+
+def bootstrap_cloud_demo(
+    base_dir: Path = DATA_PROCESSED_DIR / "cloud_demo",
+    n_synthetic: int = 1200,
+    seed: int = RANDOM_SEED,
+) -> dict[str, Path | str]:
+    """Create lightweight isolated synthetic DW & models for zero-click Streamlit Cloud boot."""
+    base_dir = Path(base_dir)
+    db_path = base_dir / "demo_dw.sqlite"
+    db_url = f"sqlite:///{db_path.as_posix()}"
+    modeling_path = base_dir / "modeling.parquet"
+    models_dir = base_dir / "models"
+
+    if (
+        db_path.exists()
+        and modeling_path.exists()
+        and (models_dir / "freq_xgboost.joblib").exists()
+        and (models_dir / "sev_xgboost.joblib").exists()
+    ):
+        return {
+            "db_url": db_url,
+            "models_dir": models_dir,
+            "modeling_path": modeling_path,
+        }
+
+    base_dir.mkdir(parents=True, exist_ok=True)
+    run_etl(
+        mode="synthetic",
+        db_url=db_url,
+        n_synthetic=n_synthetic,
+        report_path=None,
+        modeling_output_path=modeling_path,
+    )
+    df = pd.read_parquet(modeling_path)
+    train_all_models(
+        df=df,
+        models_dir=models_dir,
+        report_path=None,
+        metrics_output_path=None,
+        n_cv_splits=0,
+        seed=seed,
+    )
+    return {
+        "db_url": db_url,
+        "models_dir": models_dir,
+        "modeling_path": modeling_path,
     }
 
 
