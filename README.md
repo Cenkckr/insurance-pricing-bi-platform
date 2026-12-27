@@ -1,6 +1,7 @@
 # Uçtan Uca Sigorta Fiyatlandırma, Hasar Veri Ambarı ve Yönetici BI Platformu
 
 [![CI](https://github.com/Cenkckr/insurance-pricing-bi-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/Cenkckr/insurance-pricing-bi-platform/actions/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/Streamlit-Live%20Demo-FF4B4B?logo=streamlit&logoColor=white)](https://cenkckr-insurance-pricing-bi-platform-appstreamlit-app-pvwtsd.streamlit.app/)
 
 *End-to-End Insurance Pricing, Claim Data Warehouse, Governance & Executive BI Platform*
 
@@ -164,8 +165,8 @@ docker compose up -d
 .\.venv\Scripts\ruff.exe check src tests app
 ```
 
-- **Streamlit Community Cloud Deploy (Tek Tık):** Uygulama, önceden eğitilmiş artifact yoksa ilk açılışta otomatik olarak izole `1,200` poliçelik sentetik demo ortamını hazırlar (`bootstrap_cloud_demo`); doğrudan GitHub üzerinden deploy etmek için: **[Deploy to Streamlit Cloud](https://share.streamlit.io/deploy?repository=Cenkckr/insurance-pricing-bi-platform&branch=main&mainModule=app/streamlit_app.py)**
-- **Windows Hızlı Başlatıcı:** Yerelde çift tıklayarak açmak için kök dizindeki `uygulamayi_ac.bat` dosyasını kullanabilirsiniz.
+- **Canlı Web App (Streamlit Community Cloud):** **[https://cenkckr-insurance-pricing-bi-platform-appstreamlit-app-pvwtsd.streamlit.app/](https://cenkckr-insurance-pricing-bi-platform-appstreamlit-app-pvwtsd.streamlit.app/)** (5 sekmenin tamamı sıfır hata ile canlıda çalışır; yerelde kısayol için `Canli_Web_App.url`).
+- **Windows Yerel Başlatıcı:** Yerelde tam `678,013` poliçelik sürümü çift tıklayarak açmak için kök dizindeki `uygulamayi_ac.bat` dosyasını kullanabilirsiniz.
 - **GitHub Actions CI:** Her `push`/`PR`'da `ruff`, `python -m pytest` **ve canlı `postgres:16-alpine` service container** üzerinde yıldız şema + 4 SQL KPI görünümü doğrulaması (`.github/workflows/ci.yml`) otomatik çalışır.
 
 ---

@@ -127,3 +127,10 @@ Bu dosya; seanslar boyunca tamamlanan kilometre taşlarını, mimari kararları,
   - `.streamlit/config.toml` (`gatherUsageStats = false`), `uygulamayi_ac.bat` (çift tık başlatıcı)
   - `tests/test_app_e2e.py` (`test_bootstrap_cloud_demo_isolated`), `README.md` (tek tık deploy linki)
   - `backlog.md`, `backlog-log.md`, `reports/PROGRESS.md`
+
+---
+
+## [2026-12-27 16:35] — Canlı Streamlit Community Cloud Demo Yayını & Kısayol
+- **Durum:** Tamamlandı
+- **Canlı Adres:** `https://cenkckr-insurance-pricing-bi-platform-appstreamlit-app-pvwtsd.streamlit.app/` (5 sekmenin tamamı 0 exception ile tarayıcıda doğrulandı)
+- **Değişen / Eklenen Dosyalar:** `README.md` (Live Demo rozeti), `Canli_Web_App.url` (çift tık canlı kısayol), `backlog.md` (8 Done sınırı korunarak en eski kayıt rotasyona uğradı), `backlog-log.md`, `reports/PROGRESS.md`.
