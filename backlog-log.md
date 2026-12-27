@@ -10,7 +10,7 @@
 ## 📝 Canlı Çalışma Notları (Active Workspace Log)
 *(Aktif görev yürütülürken buraya yazılır; görev doğrulanıp kapanınca aşağıdaki 4 satıra sıfırlanır)*
 
-- **Son Tamamlanan Görev:** Proje başlangıç kurulumu (2026-12-27 14:26)
-- **Son Güncelleme:** 2026-12-27 14:26
-- **Doğrulama Özeti:** İlk proje iskeleti oluşturuldu ve doğrulandı.
+- **Son Tamamlanan Görev:** Faz 0 & Faz 1 — Yönetişim, `.venv`, Yıldız Şema SQL, KPI Görünümleri & Gerçek `freMTPL2` ETL (2026-12-27 14:37)
+- **Son Güncelleme:** 2026-12-27 14:37
+- **Doğrulama Özeti:** `pytest -v` 3/3 geçti, `ruff check src tests` 0 hata, gerçek `freMTPL2` ETL 678,013 poliçe yükledi (`reports/faz1_etl_report.md`).
 - **Durum:** Hazır / Temiz

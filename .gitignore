@@ -51,3 +51,16 @@ build/
 # Ajan Çalışma Logu (İsteğe bağlı: yerelde tutulmak istenirse)
 # ==============================================================================
 # backlog-log.md
+
+# ==============================================================================
+# Büyük Veri Dosyaları, Veritabanı ve Model Çıktıları
+# ==============================================================================
+data/raw/
+data/processed/
+data/*.db
+data/*.sqlite
+data/*.parquet
+data/*.csv
+models/
+artifacts/
+.ruff_cache/

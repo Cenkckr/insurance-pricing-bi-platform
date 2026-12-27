@@ -9,8 +9,8 @@
 ## 🚀 Aktif / Yürütülen Görev (In Progress)
 *(Şu an üzerinde çalışılan tek odak görevi)*
 
-- **Aktif Görev:** Yok (Proje başlangıç kurulumu tamamlandı).
-- **Sonraki Odak:** Temel proje bağımlılıklarının ve altyapısının kurulması
+- **Aktif Görev:** Yok (Faz 0 & Faz 1 tamamlandı ve doğrulandı).
+- **Sonraki Odak:** Faz 2 — Veri sızıntısız frekans/şiddet modelleme (GLM Baseline, Random Forest, XGBoost) ve SHAP XAI çıktıları.
 
 ---
 
@@ -33,13 +33,14 @@
 ## 📋 Bekleyen Görevler (Backlog Items)
 *(Öncelik sırasına göre planlanan geliştirmeler)*
 
-- [ ] 1. Temel proje bağımlılıklarının ve altyapısının kurulması
-- [ ] 2. Çekirdek iş mantığının oluşturulması
-- [ ] 3. Birim ve entegrasyon testlerinin hazırlanması
+- [ ] 1. Faz 2 — Modelleme (GLM Baseline, Random Forest, XGBoost) ve SHAP XAI
+- [ ] 2. Faz 3 — Power BI DAX Ölçüleri, Hazır Export ve Yönetici KPI Görselleri (`bi/screenshots/`)
+- [ ] 3. Faz 4 — Streamlit Uygulaması, Uçtan Uca Testler, `README.md` ve `@verifier` Doğrulaması
 
 ---
 
 ## ✅ Tamamlanan Görevler Arşivi (Done)
 *(Yalnızca son 8 görev — detaylar ve eskiler `reports/PROGRESS.md` içinde)*
 
+- [x] **[2026-12-27 14:37] Faz 0 & Faz 1 — Yönetişim, Yıldız Şema Veri Ambarı & ETL:** `.venv` kuruldu, `AGENTS.md`/`CONST.md`/`.gitignore`/`.env.example` güncellendi, `sql/schema.sql`, `sql/kpi_views.sql`, `src/data_loader.py`, `src/etl.py`, `tests/test_etl_sql.py` yazıldı; gerçek `freMTPL2` (678,013 poliçe) yüklendi, pytest 3/3 ve ruff 0 hata ile geçti (`reports/faz1_etl_report.md`).
 - [x] **[2026-12-27 14:26] Proje başlangıç kurulumu:** `AGENTS.md` (SSOT), `GEMINI.md`/`CLAUDE.md` yönlendiricileri, `CONST.md`, `notes.md`, `backlog.md`, `backlog-log.md`, `reports/` ve yerel Git deposu oluşturuldu.

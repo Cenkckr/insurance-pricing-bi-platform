@@ -8,7 +8,7 @@
 
 ## 1. Proje Özeti
 
-<Projenin amacını, teknoloji yığınını ve ana giriş noktasını 1 kısa paragrafta özetle.>
+**sigortafiyatlandırma** (*End-to-End Insurance Pricing, Claim Data Warehouse & Executive BI Platform*), elementer/motor sigorta poliçe ve hasar verisi (`freMTPL2` OpenML + sentetik test modu) üzerinde yıldız şema veri ambarı (PostgreSQL / SQLite fallback), SQL KPI görünümleri (CTE & window function), veri sızıntısız frekans-şiddet modelleme (GLM Baseline, Random Forest, XGBoost), SHAP açıklanabilir yapay zeka (XAI), Power BI DAX ölçü dokümantasyonu ve interaktif Streamlit arayüzünü birleştiren uçtan uca portföy projesidir.
 
 ---
 
@@ -16,12 +16,12 @@
 
 Ajanlar aşağıdaki doğrulama ve geliştirme komutlarını kullanıcı onayı sormadan çalıştırabilir:
 
-- **install:** `<ör. pnpm install / pip install -e .>`
-- **dev:** `<ör. pnpm dev>`
-- **test:** `<ör. pnpm test / pytest>`
-- **typecheck:** `<ör. pnpm tsc --noEmit / mypy .>`
-- **lint:** `<ör. pnpm lint / ruff check .>`
-- **build:** `<ör. pnpm build>`
+- **install:** `python -m venv .venv; .\.venv\Scripts\python.exe -m pip install -r requirements.txt`
+- **etl (real):** `.\.venv\Scripts\python.exe -m src.etl --mode real --report reports/faz1_etl_report.md`
+- **etl (synthetic):** `.\.venv\Scripts\python.exe -m src.etl --mode synthetic`
+- **dev:** `.\.venv\Scripts\streamlit.exe run app/streamlit_app.py`
+- **test:** `.\.venv\Scripts\python.exe -m pytest -v`
+- **lint:** `.\.venv\Scripts\ruff.exe check src tests`
 
 ---
 
@@ -38,9 +38,10 @@ Ajanlar aşağıdaki doğrulama ve geliştirme komutlarını kullanıcı onayı 
 
 Paralel çalışmada her worker yalnızca atandığı kulvara yazar:
 
-- `<ör. src/api/>` → `@api`
-- `<ör. src/ui/>` → `@ui`
-- `<ör. tests/>` → `@tests`
+- `sql/`, `src/data_loader.py`, `src/etl.py`, `src/config.py` → `@data` (Veri ambarı & ETL)
+- `src/train.py`, `src/explain.py`, `notebooks/` → `@ml` (Modelleme & XAI)
+- `bi/`, `app/` → `@bi` (Power BI DAX & Streamlit UI)
+- `tests/` → `@tests` (Doğrulama & QA)
 - **Korumalı Yollar:** `CONST.md`, `.env*`, `auth/`, `billing/`, `migrations/` ve altyapı/CI dosyaları `@verifier` veya kullanıcı onayı olmadan değiştirilemez.
 
 ---
