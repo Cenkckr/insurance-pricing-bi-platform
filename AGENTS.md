@@ -16,7 +16,7 @@
 
 Ajanlar aşağıdaki doğrulama ve geliştirme komutlarını kullanıcı onayı sormadan çalıştırabilir:
 
-- **install:** `python -m venv .venv; .\.venv\Scripts\python.exe -m pip install -r requirements.txt`
+- **install:** `python -m venv .venv; .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt`
 - **etl (real):** `.\.venv\Scripts\python.exe -m src.etl --mode real --report reports/faz1_etl_report.md`
 - **etl (synthetic):** `.\.venv\Scripts\python.exe -m src.etl --mode synthetic`
 - **train:** `.\.venv\Scripts\python.exe -m src.train --report reports/faz2_modeling_report.md`

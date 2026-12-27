@@ -137,7 +137,8 @@ Tüm modeller **80/20 `policy_id` kesişimsiz, `has_claim` tabakalı ayrım** ü
 ### Ortam Kurulumu
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+# (Yalnızca Streamlit uygulaması için: pip install -r requirements.txt)
 ```
 
 ### Opsiyonel: PostgreSQL 16 (Varsayılan Otomatik SQLite Fallback)
