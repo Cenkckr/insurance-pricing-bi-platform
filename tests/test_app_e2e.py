@@ -14,6 +14,8 @@ from app.theme import (
     render_header_html,
     render_kpi_grid_html,
     render_quote_cards_html,
+    render_sidebar_brand_html,
+    render_topbar_brand_html,
 )
 from src.config import PROJECT_ROOT
 from src.pipeline import bootstrap_cloud_demo, run_full_pipeline
@@ -107,23 +109,44 @@ def test_theme_css_and_html_builders() -> None:
         css = build_theme_css(theme)
         assert theme["canvas"] in css
         assert theme["card"] in css
-        header = render_header_html(theme, is_dark, False, "678,013")
-        assert "Insurance Pricing" in header
+        assert theme["primary"] in css
+        assert "Fraunces" in css and "DM Sans" in css and "IBM Plex Mono" in css
+
+        brand = render_sidebar_brand_html(theme, "EN")
+        assert "Aurelia Assurance" in brand
+        topbar = render_topbar_brand_html(theme, "TR")
+        assert "AURELIA ASSURANCE" in topbar
+
+        header_en = render_header_html(theme, is_dark, False, "678,013", "EN")
+        assert "Aurelia Assurance" in header_en and "Motor Pricing &amp; Risk Intelligence" in header_en
+        header_tr = render_header_html(theme, is_dark, False, "678,013", "TR")
+        assert "Motor Fiyatlama &amp; Risk İstihbaratı" in header_tr
+
         kpis = render_kpi_grid_html(sample_cards, theme)
         assert "678,013" in kpis and "94.19%" in kpis
-        quotes = render_quote_cards_html(sample_scored, 1.0, 0.25, theme)
-        assert "GLM Two-Stage" in quotes and "XGBoost Two-Stage" in quotes and "XGBoost Tweedie" in quotes
-        tbl = render_data_table_html(["Model", "Status"], [["XGBoost", "Stable"]], theme, right_align_cols=set())
-        assert "XGBoost" in tbl and "Stable" in tbl
+        quotes_en = render_quote_cards_html(sample_scored, 1.0, 0.25, theme, "EN")
+        assert "GLM Two-Stage" in quotes_en and "XGBoost Two-Stage" in quotes_en and "XGBoost Tweedie" in quotes_en
+        quotes_tr = render_quote_cards_html(sample_scored, 1.0, 0.25, theme, "TR")
+        assert "Aurelia Önerisi" in quotes_tr and "Orta Risk" in quotes_tr
+
+        tbl_en = render_data_table_html(["Model", "Status"], [["XGBoost", "Stable"]], theme, right_align_cols=set(), lang="EN")
+        assert "XGBoost" in tbl_en and "Stable" in tbl_en
+        tbl_tr = render_data_table_html(["Model", "Durum"], [["XGBoost", "Stable"]], theme, right_align_cols=set(), lang="TR")
+        assert "XGBoost" in tbl_tr and "Stabil" in tbl_tr
 
 
 def test_streamlit_app_smoke_renders_without_exception() -> None:
     app_path = PROJECT_ROOT / "app" / "streamlit_app.py"
     at = AppTest.from_file(str(app_path), default_timeout=60)
     at.run()
-    assert len(at.exception) == 0, f"Streamlit Light Mode exceptions: {at.exception}"
+    assert len(at.exception) == 0, f"Streamlit Light Mode (EN) exceptions: {at.exception}"
 
     # Verify Dark Mode toggle runs cleanly without exceptions
     if at.toggle:
         at.toggle[0].set_value(True).run()
         assert len(at.exception) == 0, f"Streamlit Dark Mode exceptions: {at.exception}"
+
+    # Verify EN -> TR language switcher runs cleanly without exceptions
+    if hasattr(at, "segmented_control") and at.segmented_control:
+        at.segmented_control[0].set_value("TR").run()
+        assert len(at.exception) == 0, f"Streamlit TR Mode exceptions: {at.exception}"

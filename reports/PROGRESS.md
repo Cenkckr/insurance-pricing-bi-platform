@@ -148,3 +148,17 @@ Bu dosya; seanslar boyunca tamamlanan kilometre taşlarını, mimari kararları,
 - **Durum:** Tamamlandı
 - **Değişen Dosyalar:** `app/theme.py`, `app/streamlit_app.py`, `tests/test_app_e2e.py`.
 - **Özet:** Tüm emojiler ve gömülü statik PNG ekran görüntüleri kaldırıldı; `Plus Jakarta Sans` + `Inter` + `JetBrains Mono` tipografi, minimal SVG marka işareti, tek satır editoryal başlık, tüm 5 sekmede %100 canlı interaktif Light/Dark Plotly grafikleri ve temalı HTML tablolar (`render_data_table_html`) ile gerçek ürün görünümüne geçildi.
+
+---
+
+## [2026-12-27 17:30] — Aurelia Assurance Heritage Teması, Tipografi & Üst EN/TR Dil Seçicisi
+- **Durum:** Tamamlandı
+- **Değişen / Oluşturulan Dosyalar:**
+  - `app/i18n.py` (yeni: EN/TR sözlük, durum ve yakıt çeviri yardımcıları)
+  - `app/theme.py` (Alabaster/Alpine Emerald/Burnished Brass & Forest Obsidian paleti, `Fraunces` + `DM Sans` + `IBM Plex Mono` fontları, özel SVG kalkan/elmas arma, `render_topbar_brand_html`, i18n uyumlu kart/tablo bileşenleri)
+  - `app/streamlit_app.py` (üst `st.segmented_control` EN/TR seçici, 5 sekmenin ve tüm Plotly/tablo/sidebar bileşenlerinin çift dilli hale getirilmesi, Alpine Emerald frekans ısı haritası)
+  - `.streamlit/config.toml` (Aurelia Assurance Light paleti ile hizalandı)
+  - `tests/test_app_e2e.py` (font/palet doğrulaması, EN/TR builder testleri ve TR `AppTest` geçiş testi)
+- **Doğrulama Çıktıları:**
+  - `ruff check src tests app`: `All checks passed!`
+  - `python -m pytest -v`: `14 passed, 2 warnings in 16.37s`

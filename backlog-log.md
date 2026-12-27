@@ -10,7 +10,7 @@
 ## 📝 Canlı Çalışma Notları (Active Workspace Log)
 *(Aktif görev yürütülürken buraya yazılır; görev doğrulanıp kapanınca aşağıdaki 4 satıra sıfırlanır)*
 
-- **Son Tamamlanan Görev:** Bespoke UI Refactor — Zero Emoji, 100% Native Plotly & Refined Dark Mode (2026-12-27 16:53)
-- **Son Güncelleme:** 2026-12-27 16:53
-- **Doğrulama Özeti:** `ruff` 0 hata, `pytest` 14/14 (Aydınlık + Karanlık mod `AppTest` dahil); commit/push ve canlı görsel QA sırada.
+- **Son Tamamlanan Görev:** Aurelia Assurance Heritage Teması, Tipografi & EN/TR Seçici (2026-12-27 17:30)
+- **Son Güncelleme:** 2026-12-27 17:30
+- **Doğrulama Özeti:** `ruff check src tests app` 0 hata (`All checks passed!`), `pytest -v` 14/14 PASS (Aydınlık, Karanlık ve TR `AppTest` dahil).
 - **Durum:** Hazır / Temiz
