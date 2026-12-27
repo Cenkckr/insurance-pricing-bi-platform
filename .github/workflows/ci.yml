@@ -22,7 +22,7 @@ jobs:
       - name: Ruff lint
         run: ruff check src tests app
       - name: Run pytest suite
-        run: pytest -v
+        run: python -m pytest -v
 
   postgres-integration:
     runs-on: ubuntu-latest

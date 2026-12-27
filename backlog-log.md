@@ -10,7 +10,7 @@
 ## 📝 Canlı Çalışma Notları (Active Workspace Log)
 *(Aktif görev yürütülürken buraya yazılır; görev doğrulanıp kapanınca aşağıdaki 4 satıra sıfırlanır)*
 
-- **Son Tamamlanan Görev:** v1.1 Yükseltme — Tweedie, Large-Loss/Balance, 5-Fold CV, PSI/Fraud Governance, What-If Simülatörü, 5 Sekmeli Streamlit & PG16 CI (2026-12-27 15:10)
-- **Son Güncelleme:** 2026-12-27 15:10
-- **Doğrulama Özeti:** `ruff check src tests app` 0 hata, `pytest -v` 12/12 geçti (`14.36s`), `@verifier` 0 bulgu PASS (`XGBoost Calibrated` Norm. Gini `0.3490`, Stress PSI `2.41643`, SIU `465` vaka).
+- **Son Tamamlanan Görev:** CI Düzeltmesi (`pyproject.toml`), `sigorta_fiyatlandirma.txt` Temizliği & `cv-bot` Kaydı (2026-12-27 15:23)
+- **Son Güncelleme:** 2026-12-27 15:23
+- **Doğrulama Özeti:** `ruff` 0 hata, çıplak `pytest.exe -v` 12/12 geçti; GitHub Actions CI yeniden tetiklendi ve `cv-bot` PDF'leri render edildi.
 - **Durum:** Hazır / Temiz

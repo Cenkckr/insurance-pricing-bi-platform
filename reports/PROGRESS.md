@@ -106,3 +106,14 @@ Bu dosya; seanslar boyunca tamamlanan kilometre taşlarını, mimari kararları,
   - Tam `freMTPL2`: `XGBoost Calibrated (Large-Loss + Balance)` TweedieDev **`75.3467`**, Norm. Gini **`0.3490`**; 5-Fold CV `xgboost_poisson` ROC-AUC **`0.70630 ± 0.00397`**; 2023→2024 Score PSI `0.00003` (`Stable`), Stress Score PSI `2.41643` (`Significant Drift`); SIU High Priority **`465`** vaka (`€23,105,743.18`).
   - Bağımsız `@verifier`: **PASS** (0 tutarsızlık, 11/11 PNG diskte, 0 sır, 0 skip/mock).
 - **Rapor:** [v1_1_governance_report.md](v1_1_governance_report.md)
+
+---
+
+## [2026-12-27 15:23] — Son Rötuş: CI `pythonpath` Düzeltmesi, Repo Temizliği & CV-Bot Kaydı
+- **Durum:** Tamamlandı
+- **Değişen / Silinen Dosyalar:**
+  - `pyproject.toml` (eklendi: `pythonpath = ["."]`, `testpaths = ["tests"]`)
+  - `.github/workflows/ci.yml` (`run: python -m pytest -v`)
+  - `sigorta_fiyatlandirma.txt` (public repodan kaldırıldı)
+  - `backlog.md`, `backlog-log.md`, `reports/PROGRESS.md`
+- **Bulgular:** İlk CI koşumunda (`#52107600396`) `postgres-integration` **success** geçti, `lint-and-test` yalnızca `pytest`'in `src` paketini bulamaması nedeniyle fail olmuştu (`pyproject.toml` ile düzeltildi).
