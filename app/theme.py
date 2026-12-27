@@ -151,9 +151,13 @@ h1, h2, h3, h4, p, span, label, li {{
 }}
 
 /* Inputs / Selectboxes / Dropdowns / Expanders */
+[data-testid="stSelectbox"] [data-baseweb="select"],
+[data-testid="stSelectbox"] [data-baseweb="select"] > div,
+[data-testid="stSelectbox"] [data-baseweb="select"] div,
+[data-testid="stMultiSelect"] [data-baseweb="select"],
+[data-testid="stMultiSelect"] [data-baseweb="select"] > div,
 [data-baseweb="select"],
 [data-baseweb="select"] > div,
-[data-baseweb="select"] div[class*="ValueContainer"],
 [data-baseweb="input"],
 [data-baseweb="input"] > div,
 [data-testid="stNumberInputContainer"],
@@ -163,6 +167,7 @@ h1, h2, h3, h4, p, span, label, li {{
     color: {t["text"]} !important;
     border-radius: 10px !important;
 }}
+[data-testid="stSelectbox"] *,
 [data-baseweb="select"] span,
 [data-baseweb="select"] div,
 [data-baseweb="input"] input,
@@ -170,10 +175,11 @@ h1, h2, h3, h4, p, span, label, li {{
     color: {t["text"]} !important;
     -webkit-text-fill-color: {t["text"]} !important;
 }}
+[data-testid="stSelectbox"] [data-baseweb="select"] svg,
 [data-baseweb="select"] svg,
 [data-testid="stNumberInputContainer"] svg {{
-    fill: {t["muted"]} !important;
-    color: {t["muted"]} !important;
+    fill: {t["text"]} !important;
+    color: {t["text"]} !important;
 }}
 [data-baseweb="popover"],
 [role="listbox"] {{
@@ -666,7 +672,7 @@ def style_plotly_fig(fig, theme: dict[str, str], height: int = 380):
         height=height,
         hoverlabel={"bgcolor": theme["hover_bg"], "font_color": theme["hover_text"], "bordercolor": theme["border"]},
         legend={"font": {"color": theme["muted"]}, "bgcolor": "rgba(0,0,0,0)"},
-        margin={"l": 20, "r": 62, "t": 52, "b": 46},
+        margin={"l": 20, "r": 42, "t": 46, "b": 46},
     )
     fig.update_xaxes(
         gridcolor=theme["grid_line"],

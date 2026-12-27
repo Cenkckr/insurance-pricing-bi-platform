@@ -264,9 +264,13 @@ def main() -> None:
             )
             fig_shap.update_layout(
                 xaxis_title="SHAP Katkısı (Kırmızı: Risk ↑ | Yeşil: Risk ↓)",
-                title="Lokal SHAP Risk Katkıları (Log-Margin)",
+                title=None,
             )
-            st.plotly_chart(style_plotly_fig(fig_shap, theme, height=390), use_container_width=True)
+            max_abs = float(top_local["shap_value"].abs().max()) if not top_local.empty else 0.5
+            pad = max(max_abs * 0.42, 0.12)
+            fig_shap.update_xaxes(range=[float(top_local["shap_value"].min()) - pad, float(top_local["shap_value"].max()) + pad])
+            fig_shap.update_traces(cliponaxis=False)
+            st.plotly_chart(style_plotly_fig(fig_shap, theme, height=390), use_container_width=True, config={"displayModeBar": False})
 
         with col_right:
             st.markdown('<div class="ins-section-title">⚖️ Özet Risk Profili & Faktör Detayları</div>', unsafe_allow_html=True)
