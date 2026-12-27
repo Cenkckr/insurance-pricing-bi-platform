@@ -93,11 +93,21 @@ html, body, [class*="css"] {{
     background-color: {t["canvas"]} !important;
     border-bottom: 1px solid {t["border"]};
 }}
+[data-testid="stHeader"] button,
+[data-testid="stHeader"] a,
+[data-testid="stHeader"] svg {{
+    color: {t["muted"]} !important;
+    fill: {t["muted"]} !important;
+}}
 
-[data-testid="stMainBlockContainer"] {{
-    padding-top: 1.4rem !important;
+[data-testid="stMainBlockContainer"],
+.block-container {{
+    width: 100% !important;
+    max-width: 1380px !important;
+    padding-top: 4.2rem !important;
+    padding-left: 2.0rem !important;
+    padding-right: 2.0rem !important;
     padding-bottom: 2.5rem !important;
-    max-width: 1380px;
 }}
 
 /* Sidebar */
@@ -129,8 +139,9 @@ h1, h2, h3, h4, p, span, label, li {{
     border: 1px solid {t["border"]} !important;
     border-radius: 10px !important;
     font-weight: 600 !important;
-    font-size: 0.80rem !important;
-    padding: 0.35rem 0.65rem !important;
+    font-size: 0.74rem !important;
+    padding: 0.32rem 0.35rem !important;
+    white-space: nowrap !important;
     transition: all 0.18s ease !important;
 }}
 [data-testid="stBaseButton-secondary"]:hover, .stButton > button:hover {{
@@ -139,18 +150,44 @@ h1, h2, h3, h4, p, span, label, li {{
     transform: translateY(-1px);
 }}
 
-/* Inputs / Selectboxes / Expanders */
+/* Inputs / Selectboxes / Dropdowns / Expanders */
+[data-baseweb="select"],
 [data-baseweb="select"] > div,
+[data-baseweb="select"] div[class*="ValueContainer"],
+[data-baseweb="input"],
 [data-baseweb="input"] > div,
-[data-testid="stNumberInputContainer"] {{
-    background-color: {t["card"]} !important;
+[data-testid="stNumberInputContainer"],
+[data-testid="stNumberInputContainer"] > div {{
+    background-color: {t["card_alt"]} !important;
     border-color: {t["border"]} !important;
     color: {t["text"]} !important;
     border-radius: 10px !important;
 }}
 [data-baseweb="select"] span,
-[data-baseweb="input"] input {{
+[data-baseweb="select"] div,
+[data-baseweb="input"] input,
+[data-testid="stNumberInputContainer"] input {{
     color: {t["text"]} !important;
+    -webkit-text-fill-color: {t["text"]} !important;
+}}
+[data-baseweb="select"] svg,
+[data-testid="stNumberInputContainer"] svg {{
+    fill: {t["muted"]} !important;
+    color: {t["muted"]} !important;
+}}
+[data-baseweb="popover"],
+[role="listbox"] {{
+    background-color: {t["card"]} !important;
+    border: 1px solid {t["border"]} !important;
+}}
+[role="option"] {{
+    background-color: {t["card"]} !important;
+    color: {t["text"]} !important;
+}}
+[role="option"]:hover,
+[role="option"][aria-selected="true"] {{
+    background-color: {t["card_alt"]} !important;
+    color: {t["primary"]} !important;
 }}
 [data-testid="stExpander"] {{
     background-color: {t["card"]} !important;
@@ -159,16 +196,72 @@ h1, h2, h3, h4, p, span, label, li {{
 }}
 
 /* Alert / Info boxes */
-[data-testid="stAlert"] {{
+[data-testid="stAlert"],
+[data-testid="stAlert"] > div,
+[data-testid="stAlertContainer"] {{
     background-color: {t["card_alt"]} !important;
+    color: {t["text"]} !important;
+    border-radius: 12px !important;
+}}
+[data-testid="stAlert"] {{
     border: 1px solid {t["border"]} !important;
     border-left: 4px solid {t["primary"]} !important;
-    border-radius: 12px !important;
-    color: {t["text"]} !important;
 }}
-[data-testid="stAlert"] p {{
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] strong,
+[data-testid="stAlert"] em {{
     color: {t["muted"]} !important;
-    font-size: 0.88rem !important;
+    font-size: 0.87rem !important;
+}}
+[data-testid="stAlert"] code {{
+    background-color: {t["card"]} !important;
+    color: {t["primary"]} !important;
+    border: 1px solid {t["border"]};
+    border-radius: 5px;
+    padding: 1px 5px;
+}}
+
+/* Themed HTML comparison table (razor-sharp in Light & Dark) */
+.ins-table-wrap {{
+    background: {t["card"]};
+    border: 1px solid {t["border"]};
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: {t["shadow"]};
+    margin-bottom: 12px;
+}}
+.ins-table {{
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    font-variant-numeric: tabular-nums;
+}}
+.ins-table thead th {{
+    background: {t["card_alt"]};
+    color: {t["muted"]} !important;
+    font-weight: 700;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid {t["border"]};
+}}
+.ins-table thead th.num,
+.ins-table tbody td.num {{
+    text-align: right;
+}}
+.ins-table tbody td {{
+    padding: 10px 14px;
+    color: {t["text"]} !important;
+    border-bottom: 1px solid {t["border"]};
+}}
+.ins-table tbody tr:last-child td {{
+    border-bottom: none;
+}}
+.ins-table tbody td.accent {{
+    color: {t["primary"]} !important;
+    font-weight: 700;
 }}
 
 /* Modern Pill Tabs */
@@ -546,18 +639,45 @@ def render_quote_cards_html(
     return f'<div class="ins-quote-grid">{glm_card}{xgb_card}{tw_card}</div>'
 
 
+def render_comparison_table_html(rows: list[dict[str, str]]) -> str:
+    """Render a crisp, theme-aware HTML comparison table for Light & Dark modes."""
+    body_rows = "".join(
+        f"<tr>"
+        f"<td>{escape(r['metric'])}</td>"
+        f"<td class='num accent'>{escape(r['xgb'])}</td>"
+        f"<td class='num'>{escape(r['glm'])}</td>"
+        f"</tr>"
+        for r in rows
+    )
+    return (
+        "<div class='ins-table-wrap'><table class='ins-table'>"
+        "<thead><tr><th>Metrik</th><th class='num'>XGBoost</th><th class='num'>GLM</th></tr></thead>"
+        f"<tbody>{body_rows}</tbody></table></div>"
+    )
+
+
 def style_plotly_fig(fig, theme: dict[str, str], height: int = 380):
     """Apply consistent Light/Dark actuarial styling to any Plotly figure."""
     fig.update_layout(
         paper_bgcolor=theme["card"],
         plot_bgcolor=theme["card"],
         font={"family": "Inter, sans-serif", "color": theme["text"], "size": 12},
-        title_font={"family": "Inter, sans-serif", "color": theme["text"], "size": 15},
+        title_font={"family": "Inter, sans-serif", "color": theme["text"], "size": 14},
         height=height,
         hoverlabel={"bgcolor": theme["hover_bg"], "font_color": theme["hover_text"], "bordercolor": theme["border"]},
         legend={"font": {"color": theme["muted"]}, "bgcolor": "rgba(0,0,0,0)"},
-        margin={"l": 18, "r": 24, "t": 44, "b": 28},
+        margin={"l": 20, "r": 62, "t": 52, "b": 46},
     )
-    fig.update_xaxes(gridcolor=theme["grid_line"], zerolinecolor=theme["border"], tickfont={"color": theme["muted"]})
-    fig.update_yaxes(gridcolor=theme["grid_line"], zerolinecolor=theme["border"], tickfont={"color": theme["muted"]})
+    fig.update_xaxes(
+        gridcolor=theme["grid_line"],
+        zerolinecolor=theme["border"],
+        tickfont={"color": theme["muted"]},
+        title_font={"color": theme["muted"], "size": 12},
+    )
+    fig.update_yaxes(
+        gridcolor=theme["grid_line"],
+        zerolinecolor=theme["border"],
+        tickfont={"color": theme["muted"]},
+        title_font={"color": theme["muted"], "size": 12},
+    )
     return fig

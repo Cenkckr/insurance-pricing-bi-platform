@@ -18,6 +18,7 @@ if str(PROJECT_ROOT) not in sys.path:
 from app.theme import (
     build_theme_css,
     get_theme,
+    render_comparison_table_html,
     render_hero_html,
     render_kpi_grid_html,
     render_quote_cards_html,
@@ -180,9 +181,9 @@ def main() -> None:
     # Sidebar Quick Risk Presets + Underwriting Inputs
     st.sidebar.markdown("#### ⚡ Hızlı Risk Profilleri")
     p1, p2, p3 = st.sidebar.columns(3)
-    p1.button("🟢 Güvenli", on_click=_apply_preset, args=("safe",), use_container_width=True)
-    p2.button("🟡 Standart", on_click=_apply_preset, args=("standard",), use_container_width=True)
-    p3.button("🔴 Yüksek", on_click=_apply_preset, args=("high_risk",), use_container_width=True)
+    p1.button("🟢 Düşük", on_click=_apply_preset, args=("safe",), use_container_width=True)
+    p2.button("🟡 Orta", on_click=_apply_preset, args=("standard",), use_container_width=True)
+    p3.button("🔴 Risk", on_click=_apply_preset, args=("high_risk",), use_container_width=True)
 
     st.sidebar.divider()
     st.sidebar.markdown("#### 📋 Poliçe Risk Parametreleri")
@@ -262,25 +263,23 @@ def main() -> None:
                 )
             )
             fig_shap.update_layout(
-                xaxis_title="SHAP Katkısı (Log-Margin — Kırmızı: Risk Artışı, Yeşil: Risk Azalışı)",
-                title="Seçili Poliçenin Fiyatını En Çok Etkileyen Faktörler",
+                xaxis_title="SHAP Katkısı (Kırmızı: Risk ↑ | Yeşil: Risk ↓)",
+                title="Lokal SHAP Risk Katkıları (Log-Margin)",
             )
             st.plotly_chart(style_plotly_fig(fig_shap, theme, height=390), use_container_width=True)
 
         with col_right:
             st.markdown('<div class="ins-section-title">⚖️ Özet Risk Profili & Faktör Detayları</div>', unsafe_allow_html=True)
             xgb_res, glm_res = scored["xgboost"], scored["glm"]
-            comp_df = pd.DataFrame(
-                [
-                    {"Metrik": "Yıllık Frekans (%)", "XGBoost": f"{xgb_res['frequency'] * 100:.2f}%", "GLM": f"{glm_res['frequency'] * 100:.2f}%"},
-                    {"Metrik": "Hasar Olasılığı (%)", "XGBoost": f"{xgb_res['claim_probability'] * 100:.2f}%", "GLM": f"{glm_res['claim_probability'] * 100:.2f}%"},
-                    {"Metrik": "Beklenen Şiddet (€)", "XGBoost": f"€{xgb_res['severity']:,.0f}", "GLM": f"€{glm_res['severity']:,.0f}"},
-                    {"Metrik": "Yıllık Saf Prim (€)", "XGBoost": f"€{xgb_res['pure_premium']:,.2f}", "GLM": f"€{glm_res['pure_premium']:,.2f}"},
-                    {"Metrik": "Beklenen Hasar (€)", "XGBoost": f"€{xgb_res['expected_loss']:,.2f}", "GLM": f"€{glm_res['expected_loss']:,.2f}"},
-                    {"Metrik": "Ticari Teknik Teklif (€)", "XGBoost": f"€{xgb_res['technical_quote']:,.2f}", "GLM": f"€{glm_res['technical_quote']:,.2f}"},
-                ]
-            )
-            st.dataframe(comp_df, use_container_width=True, hide_index=True)
+            comp_rows = [
+                {"metric": "Yıllık Frekans", "xgb": f"{xgb_res['frequency'] * 100:.2f}%", "glm": f"{glm_res['frequency'] * 100:.2f}%"},
+                {"metric": "Hasar Olasılığı", "xgb": f"{xgb_res['claim_probability'] * 100:.2f}%", "glm": f"{glm_res['claim_probability'] * 100:.2f}%"},
+                {"metric": "Beklenen Şiddet", "xgb": f"€{xgb_res['severity']:,.0f}", "glm": f"€{glm_res['severity']:,.0f}"},
+                {"metric": "Yıllık Saf Prim", "xgb": f"€{xgb_res['pure_premium']:,.2f}", "glm": f"€{glm_res['pure_premium']:,.2f}"},
+                {"metric": "Beklenen Hasar", "xgb": f"€{xgb_res['expected_loss']:,.2f}", "glm": f"€{glm_res['expected_loss']:,.2f}"},
+                {"metric": "Ticari Teknik Teklif", "xgb": f"€{xgb_res['technical_quote']:,.2f}", "glm": f"€{glm_res['technical_quote']:,.2f}"},
+            ]
+            st.markdown(render_comparison_table_html(comp_rows), unsafe_allow_html=True)
             with st.expander("Tüm Lokal SHAP Değerlerini Göster"):
                 st.dataframe(scored["local_shap_df"], use_container_width=True, hide_index=True)
 
