@@ -21,6 +21,7 @@ Ajanlar aşağıdaki doğrulama ve geliştirme komutlarını kullanıcı onayı 
 - **etl (synthetic):** `.\.venv\Scripts\python.exe -m src.etl --mode synthetic`
 - **train:** `.\.venv\Scripts\python.exe -m src.train --report reports/faz2_modeling_report.md`
 - **explain:** `.\.venv\Scripts\python.exe -m src.explain --report reports/faz2_modeling_report.md`
+- **bi:** `.\.venv\Scripts\python.exe -m src.bi_export --report reports/faz3_bi_report.md`
 - **dev:** `.\.venv\Scripts\streamlit.exe run app/streamlit_app.py`
 - **test:** `.\.venv\Scripts\python.exe -m pytest -v`
 - **lint:** `.\.venv\Scripts\ruff.exe check src tests`
@@ -42,7 +43,7 @@ Paralel çalışmada her worker yalnızca atandığı kulvara yazar:
 
 - `sql/`, `src/data_loader.py`, `src/etl.py`, `src/config.py` → `@data` (Veri ambarı & ETL)
 - `src/train.py`, `src/explain.py`, `notebooks/` → `@ml` (Modelleme & XAI)
-- `bi/`, `app/` → `@bi` (Power BI DAX & Streamlit UI)
+- `bi/`, `app/`, `src/bi_export.py` → `@bi` (Power BI DAX & Streamlit UI)
 - `tests/` → `@tests` (Doğrulama & QA)
 - **Korumalı Yollar:** `CONST.md`, `.env*`, `auth/`, `billing/`, `migrations/` ve altyapı/CI dosyaları `@verifier` veya kullanıcı onayı olmadan değiştirilemez.
 

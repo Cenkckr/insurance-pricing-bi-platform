@@ -10,7 +10,7 @@
 ## 📝 Canlı Çalışma Notları (Active Workspace Log)
 *(Aktif görev yürütülürken buraya yazılır; görev doğrulanıp kapanınca aşağıdaki 4 satıra sıfırlanır)*
 
-- **Son Tamamlanan Görev:** Faz 2 — Modelleme (GLM/RF/XGBoost), SHAP XAI & EDA (2026-12-27 14:42)
-- **Son Güncelleme:** 2026-12-27 14:42
-- **Doğrulama Özeti:** `pytest -v` 5/5 geçti, `ruff` 0 hata; tam `freMTPL2` (`xgboost_poisson` PoissonDev `0.44857`, ROC-AUC `0.70935`, Decile Lift `7.21x`), 5 SHAP/Lift grafiği üretildi (`reports/faz2_modeling_report.md`).
+- **Son Tamamlanan Görev:** Faz 3 — Power BI DAX, BI Export & Yönetici KPI Görselleri (2026-12-27 14:46)
+- **Son Güncelleme:** 2026-12-27 14:46
+- **Doğrulama Özeti:** `pytest -v` 7/7 geçti, `ruff` 0 hata; 7 CSV ve görsel QA'dan geçmiş 3 yönetici PNG (`bi/screenshots/`) üretildi (`reports/faz3_bi_report.md`).
 - **Durum:** Hazır / Temiz

@@ -53,3 +53,21 @@ Bu dosya; seanslar boyunca tamamlanan kilometre taşlarını, mimari kararları,
     - XGBoost Decile 10 / Decile 1 Lift: **`7.21x`** (`61.48` -> `443.05`)
   - SHAP Top 3: Frekans (`bonus_malus`, `driv_age`, `density`), Şiddet (`driv_age`, `veh_age`, `bonus_malus`)
 - **Rapor:** [faz2_modeling_report.md](faz2_modeling_report.md)
+
+---
+
+## [2026-12-27 14:46] — Faz 3: Power BI DAX, BI Export & Yönetici KPI Görselleri
+- **Durum:** Tamamlandı
+- **Değişen / Oluşturulan Dosyalar:**
+  - `AGENTS.md`, `backlog.md`, `backlog-log.md`, `src/config.py`
+  - `bi/dax_measures.md`, `src/bi_export.py`, `tests/test_bi_export.py`
+  - `bi/screenshots/01_executive_kpi_overview.png`
+  - `bi/screenshots/02_regional_loss_ratio_map.png`
+  - `bi/screenshots/03_risk_segment_heatmap.png`
+  - `reports/faz3_bi_report.md`
+- **Doğrulama Çıktıları:**
+  - Faz 2 (`a957fde`) GitHub `origin/main` dalına push edildi.
+  - `ruff check src tests`: `All checks passed!`
+  - `pytest -v`: `7 passed, 1 warning in 5.33s`
+  - `python -m src.bi_export --report reports/faz3_bi_report.md`: `7` CSV export (`data/processed/bi_export/`), `3` PNG (`bi/screenshots/`) — görsel QA yapıldı, eksen çakışması ve `R82` etiket boşluğu düzeltilip yeniden render edildi.
+- **Rapor:** [faz3_bi_report.md](faz3_bi_report.md)

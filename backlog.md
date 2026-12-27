@@ -9,8 +9,8 @@
 ## 🚀 Aktif / Yürütülen Görev (In Progress)
 *(Şu an üzerinde çalışılan tek odak görevi)*
 
-- **Aktif Görev:** Yok (Faz 2 tamamlandı ve doğrulandı).
-- **Sonraki Odak:** Faz 3 — Power BI DAX ölçüleri, hazır yıldız şema export ve yönetici KPI görselleri (`bi/screenshots/`).
+- **Aktif Görev:** Yok (Faz 3 tamamlandı ve doğrulandı).
+- **Sonraki Odak:** Faz 4 — Streamlit uygulaması, uçtan uca testler, 6 başlıklı `README.md` ve `@verifier` doğrulaması.
 
 ---
 
@@ -33,14 +33,14 @@
 ## 📋 Bekleyen Görevler (Backlog Items)
 *(Öncelik sırasına göre planlanan geliştirmeler)*
 
-- [ ] 1. Faz 3 — Power BI DAX Ölçüleri, Hazır Export ve Yönetici KPI Görselleri (`bi/screenshots/`)
-- [ ] 2. Faz 4 — Streamlit Uygulaması, Uçtan Uca Testler, `README.md` ve `@verifier` Doğrulaması
+- [ ] 1. Faz 4 — Streamlit Uygulaması, Uçtan Uca Testler, `README.md` ve `@verifier` Doğrulaması
 
 ---
 
 ## ✅ Tamamlanan Görevler Arşivi (Done)
 *(Yalnızca son 8 görev — detaylar ve eskiler `reports/PROGRESS.md` içinde)*
 
+- [x] **[2026-12-27 14:46] Faz 3 — Power BI DAX, BI Export & Yönetici Görselleri:** `bi/dax_measures.md`, `src/bi_export.py`, `tests/test_bi_export.py` oluşturuldu; 7 Power BI CSV (`data/processed/bi_export/`) ve görsel QA'dan geçmiş 3 KPI dashboard PNG (`bi/screenshots/`) üretildi, pytest 7/7 ve ruff 0 hata ile geçti (`reports/faz3_bi_report.md`).
 - [x] **[2026-12-27 14:42] Faz 2 — Modelleme, SHAP XAI & EDA:** `src/train.py`, `src/explain.py`, `notebooks/01_eda_fremtpl2.ipynb`, `tests/test_ml_xai.py` eklendi; tam `freMTPL2` (542,410 train / 135,603 test) üzerinde GLM/RF/XGBoost eğitildi (`xgboost_poisson` ROC-AUC `0.70935`, Decile 10/1 Lift `7.21x`), 5 SHAP/Lift grafiği üretildi, pytest 5/5 ve ruff 0 hata ile geçti (`reports/faz2_modeling_report.md`).
 - [x] **[2026-12-27 14:37] Faz 0 & Faz 1 — Yönetişim, Yıldız Şema Veri Ambarı & ETL:** `.venv` kuruldu, `AGENTS.md`/`CONST.md`/`.gitignore`/`.env.example` güncellendi, `sql/schema.sql`, `sql/kpi_views.sql`, `src/data_loader.py`, `src/etl.py`, `tests/test_etl_sql.py` yazıldı; gerçek `freMTPL2` (678,013 poliçe) yüklendi, pytest 3/3 ve ruff 0 hata ile geçti (`reports/faz1_etl_report.md`).
 - [x] **[2026-12-27 14:26] Proje başlangıç kurulumu:** `AGENTS.md` (SSOT), `GEMINI.md`/`CLAUDE.md` yönlendiricileri, `CONST.md`, `notes.md`, `backlog.md`, `backlog-log.md`, `reports/` ve yerel Git deposu oluşturuldu.

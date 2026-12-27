@@ -1,10 +1,10 @@
 {
   "metadata": {
-    "total_policies": 678013,
-    "train_policies": 542410,
-    "test_policies": 135603,
-    "sev_train_rows": 19955,
-    "sev_test_rows": 4989,
+    "total_policies": 1200,
+    "train_policies": 960,
+    "test_policies": 240,
+    "sev_train_rows": 52,
+    "sev_test_rows": 13,
     "features": [
       "veh_power",
       "veh_age",
@@ -20,148 +20,148 @@
   },
   "frequency_models": {
     "glm_poisson": {
-      "poisson_deviance": 0.4598021683741677,
-      "rmse": 0.203431832355007,
-      "mae": 0.07292223873212854,
-      "pr_auc": 0.09131101400185124,
-      "roc_auc": 0.690891060674949,
-      "gini": 0.381782121349898,
-      "mean_pred_rate": 0.07372984090535474,
-      "mean_actual_rate": 0.0740958733823326
+      "poisson_deviance": 0.5324938473254385,
+      "rmse": 0.2523953285710166,
+      "mae": 0.11131941797809966,
+      "pr_auc": 0.1110973833232248,
+      "roc_auc": 0.6855303287021348,
+      "gini": 0.37106065740426963,
+      "mean_pred_rate": 0.09903525600079534,
+      "mean_actual_rate": 0.09170489887569794
     },
     "random_forest": {
-      "poisson_deviance": 0.4509296873753327,
-      "rmse": 0.20207776773281516,
-      "mae": 0.07230091071348528,
-      "pr_auc": 0.11182032408894346,
-      "roc_auc": 0.7044968597259078,
-      "gini": 0.4089937194518156,
-      "mean_pred_rate": 0.0739962625745972,
-      "mean_actual_rate": 0.0740958733823326
+      "poisson_deviance": 0.5506513193845137,
+      "rmse": 0.24987360459944769,
+      "mae": 0.11513445798332601,
+      "pr_auc": 0.15138819678231655,
+      "roc_auc": 0.6950186377499152,
+      "gini": 0.39003727549983047,
+      "mean_pred_rate": 0.10766653704453662,
+      "mean_actual_rate": 0.09170489887569794
     },
     "xgboost_poisson": {
-      "poisson_deviance": 0.448573017607572,
-      "rmse": 0.2018024447971385,
-      "mae": 0.0719095811733858,
-      "pr_auc": 0.1158911199354422,
-      "roc_auc": 0.7093524483862814,
-      "gini": 0.41870489677256284,
-      "mean_pred_rate": 0.07367417780489849,
-      "mean_actual_rate": 0.0740958733823326
+      "poisson_deviance": 0.5185950150605689,
+      "rmse": 0.24733276004153648,
+      "mae": 0.10078276371870754,
+      "pr_auc": 0.18023093744824414,
+      "roc_auc": 0.7014571331751949,
+      "gini": 0.40291426635038974,
+      "mean_pred_rate": 0.08497345101088068,
+      "mean_actual_rate": 0.09170489887569794
     }
   },
   "severity_models": {
     "glm_gamma": {
-      "gamma_deviance": 1.452100312872776,
-      "rmse": 6607.659072427213,
-      "mae": 1911.683992985504,
-      "median_ae": 1225.3170791404382,
-      "mean_pred_sev": 2255.2928053790447,
-      "mean_actual_sev": 1942.4924117091596
+      "gamma_deviance": 1.539056330532844,
+      "rmse": 1318.674621673942,
+      "mae": 1068.5771606941846,
+      "median_ae": 915.631846950013,
+      "mean_pred_sev": 1098.6574610739058,
+      "mean_actual_sev": 1626.620714285714
     },
     "random_forest_log": {
-      "gamma_deviance": 2.073180976524434,
-      "rmse": 6646.922288806699,
-      "mae": 1247.078388278036,
-      "median_ae": 341.95032129998924,
-      "mean_pred_sev": 970.379654055367,
-      "mean_actual_sev": 1942.4924117091596
+      "gamma_deviance": 1.0195433211477207,
+      "rmse": 1209.0161207694514,
+      "mae": 961.6408765997004,
+      "median_ae": 760.6627329671213,
+      "mean_pred_sev": 1063.7352413217745,
+      "mean_actual_sev": 1626.620714285714
     },
     "xgboost_gamma": {
-      "gamma_deviance": 1.4568432325069984,
-      "rmse": 6599.949777055068,
-      "mae": 1548.1636953547154,
-      "median_ae": 769.110595703125,
-      "mean_pred_sev": 1772.1697480717733,
-      "mean_actual_sev": 1942.4924117091596
+      "gamma_deviance": 1.1635261542843138,
+      "rmse": 1248.1516636001174,
+      "mae": 1014.6653200120193,
+      "median_ae": 898.0992919921875,
+      "mean_pred_sev": 1023.5532836914062,
+      "mean_actual_sev": 1626.620714285714
     }
   },
   "combined_pure_premium": {
     "GLM Baseline (Poisson x Gamma)": {
-      "actual_total_claim": 10285497.32,
-      "predicted_total_claim": 12039902.43,
-      "actual_to_expected_ratio": 0.8542841091196013,
-      "rmse": 1532.6042201147905,
-      "mae": 153.21327420235897
+      "actual_total_claim": 22772.69,
+      "predicted_total_claim": 19524.64,
+      "actual_to_expected_ratio": 1.1663563701550732,
+      "rmse": 552.3254525544639,
+      "mae": 166.42037363819423
     },
     "XGBoost (Poisson x Gamma)": {
-      "actual_total_claim": 10285497.32,
-      "predicted_total_claim": 9434947.91,
-      "actual_to_expected_ratio": 1.0901488183367274,
-      "rmse": 1530.826437363653,
-      "mae": 135.18840113696092
+      "actual_total_claim": 22772.69,
+      "predicted_total_claim": 14979.84,
+      "actual_to_expected_ratio": 1.52022240334279,
+      "rmse": 544.7901978663821,
+      "mae": 145.5299936240245
     }
   },
   "decile_lift_xgboost": [
     {
       "decile": 1,
-      "policy_count": 13561,
-      "total_exposure": 8967.55,
-      "actual_pure_premium": 61.48,
-      "pred_pure_premium": 43.14
+      "policy_count": 24,
+      "total_exposure": 14.69,
+      "actual_pure_premium": 419.11,
+      "pred_pure_premium": 11.06
     },
     {
       "decile": 2,
-      "policy_count": 13560,
-      "total_exposure": 8226.19,
-      "actual_pure_premium": 73.52,
-      "pred_pure_premium": 63.07
+      "policy_count": 24,
+      "total_exposure": 14.2,
+      "actual_pure_premium": 0.0,
+      "pred_pure_premium": 20.89
     },
     {
       "decile": 3,
-      "policy_count": 13560,
-      "total_exposure": 7722.39,
-      "actual_pure_premium": 89.52,
-      "pred_pure_premium": 74.95
+      "policy_count": 24,
+      "total_exposure": 14.47,
+      "actual_pure_premium": 364.89,
+      "pred_pure_premium": 31.47
     },
     {
       "decile": 4,
-      "policy_count": 13560,
-      "total_exposure": 7547.47,
-      "actual_pure_premium": 91.85,
-      "pred_pure_premium": 85.82
+      "policy_count": 24,
+      "total_exposure": 16.44,
+      "actual_pure_premium": 136.86,
+      "pred_pure_premium": 39.56
     },
     {
       "decile": 5,
-      "policy_count": 13561,
-      "total_exposure": 7172.04,
-      "actual_pure_premium": 103.76,
-      "pred_pure_premium": 97.4
+      "policy_count": 24,
+      "total_exposure": 15.19,
+      "actual_pure_premium": 0.0,
+      "pred_pure_premium": 47.37
     },
     {
       "decile": 6,
-      "policy_count": 13560,
-      "total_exposure": 6843.56,
-      "actual_pure_premium": 118.71,
-      "pred_pure_premium": 111.3
+      "policy_count": 24,
+      "total_exposure": 14.72,
+      "actual_pure_premium": 0.0,
+      "pred_pure_premium": 73.32
     },
     {
       "decile": 7,
-      "policy_count": 13560,
-      "total_exposure": 6480.69,
-      "actual_pure_premium": 182.7,
-      "pred_pure_premium": 129.69
+      "policy_count": 24,
+      "total_exposure": 17.25,
+      "actual_pure_premium": 110.6,
+      "pred_pure_premium": 107.34
     },
     {
       "decile": 8,
-      "policy_count": 13560,
-      "total_exposure": 6394.76,
-      "actual_pure_premium": 143.08,
-      "pred_pure_premium": 157.53
+      "policy_count": 24,
+      "total_exposure": 14.03,
+      "actual_pure_premium": 0.0,
+      "pred_pure_premium": 130.05
     },
     {
       "decile": 9,
-      "policy_count": 13560,
-      "total_exposure": 6138.97,
-      "actual_pure_premium": 235.42,
-      "pred_pure_premium": 208.75
+      "policy_count": 24,
+      "total_exposure": 15.27,
+      "actual_pure_premium": 286.36,
+      "pred_pure_premium": 170.47
     },
     {
       "decile": 10,
-      "policy_count": 13561,
-      "total_exposure": 5967.85,
-      "actual_pure_premium": 443.05,
-      "pred_pure_premium": 454.62
+      "policy_count": 24,
+      "total_exposure": 16.4,
+      "actual_pure_premium": 170.93,
+      "pred_pure_premium": 325.32
     }
   ]
 }
