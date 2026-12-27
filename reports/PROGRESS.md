@@ -30,3 +30,26 @@ Bu dosya; seanslar boyunca tamamlanan kilometre taşlarını, mimari kararları,
   - `ruff check src tests`: `0 remaining`
   - `python -m src.etl --mode real --report reports/faz1_etl_report.md`: `678,013` poliçe yüklendi (`dim_region`: 22, `dim_date`: 731, `dim_policy`: 678,013, `fact_claims`: 678,013); Portföy Frekans: `0.0737`, Şiddet: `2,268.77`, Saf Prim: `167.18`, Loss Ratio: `0.9419`.
 - **Rapor:** [faz1_etl_report.md](faz1_etl_report.md)
+
+---
+
+## [2026-12-27 14:42] — Faz 2: Modelleme (GLM / RF / XGBoost), SHAP XAI & EDA
+- **Durum:** Tamamlandı
+- **Değişen / Oluşturulan Dosyalar:**
+  - `AGENTS.md`, `backlog.md`, `backlog-log.md`, `src/config.py`
+  - `src/train.py`, `src/explain.py`, `notebooks/01_eda_fremtpl2.ipynb`, `tests/test_ml_xai.py`
+  - `reports/faz2_modeling_report.md`, `reports/model_metrics.json`, `reports/shap_top_features.json`
+  - `reports/figures/*.png` (5 SHAP ve Decile Lift grafiği)
+- **Doğrulama Çıktıları:**
+  - GitHub repo oluşturuldu ve Faz 0–1 push edildi: `https://github.com/Cenkckr/insurance-pricing-bi-platform`
+  - `ruff check src tests`: `All checks passed!`
+  - `pytest -v`: `5 passed in 4.20s`
+  - Tam `freMTPL2` (`542,410` train / `135,603` test):
+    - `glm_poisson` PoissonDev `0.45980`, ROC-AUC `0.69089`, PR-AUC `0.09131`
+    - `random_forest` PoissonDev `0.45093`, ROC-AUC `0.70450`, PR-AUC `0.11182`
+    - `xgboost_poisson` PoissonDev `0.44857`, ROC-AUC `0.70935`, PR-AUC `0.11589`
+    - `glm_gamma` GammaDev `1.45210`, MAE `1,911.68`, RMSE `6,607.66`
+    - `xgboost_gamma` GammaDev `1.45684`, MAE `1,548.16`, RMSE `6,599.95`
+    - XGBoost Decile 10 / Decile 1 Lift: **`7.21x`** (`61.48` -> `443.05`)
+  - SHAP Top 3: Frekans (`bonus_malus`, `driv_age`, `density`), Şiddet (`driv_age`, `veh_age`, `bonus_malus`)
+- **Rapor:** [faz2_modeling_report.md](faz2_modeling_report.md)

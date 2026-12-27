@@ -13,8 +13,15 @@ DATA_RAW_DIR = DATA_DIR / "raw"
 DATA_PROCESSED_DIR = DATA_DIR / "processed"
 SQL_DIR = PROJECT_ROOT / "sql"
 REPORTS_DIR = PROJECT_ROOT / "reports"
+MODELS_DIR = PROJECT_ROOT / "models"
+FIGURES_DIR = REPORTS_DIR / "figures"
 DEFAULT_SQLITE_PATH = DATA_PROCESSED_DIR / "insurance_dw.sqlite"
 MODELING_DATASET_PATH = DATA_PROCESSED_DIR / "modeling_dataset.parquet"
+
+# Modeling features (strictly pre-claim underwriting features)
+NUMERIC_FEATURES: list[str] = ["veh_power", "veh_age", "driv_age", "bonus_malus", "density"]
+CATEGORICAL_FEATURES: list[str] = ["area_code", "veh_brand", "veh_gas", "region_code"]
+FEATURE_COLUMNS: list[str] = NUMERIC_FEATURES + CATEGORICAL_FEATURES
 
 # Immutable domain constants (see CONST.md)
 EXPOSURE_CAP: float = 1.0

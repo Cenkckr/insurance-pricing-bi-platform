@@ -1,0 +1,88 @@
+{
+  "n_freq_sample": 2000,
+  "n_sev_sample": 2000,
+  "frequency_top_features": [
+    {
+      "feature": "bonus_malus",
+      "mean_abs_shap": 0.407326
+    },
+    {
+      "feature": "driv_age",
+      "mean_abs_shap": 0.122583
+    },
+    {
+      "feature": "density",
+      "mean_abs_shap": 0.11414
+    },
+    {
+      "feature": "veh_age",
+      "mean_abs_shap": 0.095845
+    },
+    {
+      "feature": "veh_brand_B12",
+      "mean_abs_shap": 0.067698
+    },
+    {
+      "feature": "veh_gas_Diesel",
+      "mean_abs_shap": 0.065086
+    },
+    {
+      "feature": "veh_power",
+      "mean_abs_shap": 0.041405
+    },
+    {
+      "feature": "region_code_R82",
+      "mean_abs_shap": 0.034763
+    },
+    {
+      "feature": "region_code_R93",
+      "mean_abs_shap": 0.017092
+    },
+    {
+      "feature": "veh_gas_Regular",
+      "mean_abs_shap": 0.013931
+    }
+  ],
+  "severity_top_features": [
+    {
+      "feature": "driv_age",
+      "mean_abs_shap": 0.121489
+    },
+    {
+      "feature": "veh_age",
+      "mean_abs_shap": 0.077011
+    },
+    {
+      "feature": "bonus_malus",
+      "mean_abs_shap": 0.075959
+    },
+    {
+      "feature": "density",
+      "mean_abs_shap": 0.063495
+    },
+    {
+      "feature": "veh_power",
+      "mean_abs_shap": 0.039041
+    },
+    {
+      "feature": "region_code_R93",
+      "mean_abs_shap": 0.028451
+    },
+    {
+      "feature": "region_code_R24",
+      "mean_abs_shap": 0.02759
+    },
+    {
+      "feature": "veh_brand_B2",
+      "mean_abs_shap": 0.013417
+    },
+    {
+      "feature": "veh_brand_B11",
+      "mean_abs_shap": 0.012774
+    },
+    {
+      "feature": "region_code_R52",
+      "mean_abs_shap": 0.010832
+    }
+  ]
+}

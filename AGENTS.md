@@ -19,6 +19,8 @@ Ajanlar aşağıdaki doğrulama ve geliştirme komutlarını kullanıcı onayı 
 - **install:** `python -m venv .venv; .\.venv\Scripts\python.exe -m pip install -r requirements.txt`
 - **etl (real):** `.\.venv\Scripts\python.exe -m src.etl --mode real --report reports/faz1_etl_report.md`
 - **etl (synthetic):** `.\.venv\Scripts\python.exe -m src.etl --mode synthetic`
+- **train:** `.\.venv\Scripts\python.exe -m src.train --report reports/faz2_modeling_report.md`
+- **explain:** `.\.venv\Scripts\python.exe -m src.explain --report reports/faz2_modeling_report.md`
 - **dev:** `.\.venv\Scripts\streamlit.exe run app/streamlit_app.py`
 - **test:** `.\.venv\Scripts\python.exe -m pytest -v`
 - **lint:** `.\.venv\Scripts\ruff.exe check src tests`

@@ -10,7 +10,7 @@
 ## 📝 Canlı Çalışma Notları (Active Workspace Log)
 *(Aktif görev yürütülürken buraya yazılır; görev doğrulanıp kapanınca aşağıdaki 4 satıra sıfırlanır)*
 
-- **Son Tamamlanan Görev:** Faz 0 & Faz 1 — Yönetişim, `.venv`, Yıldız Şema SQL, KPI Görünümleri & Gerçek `freMTPL2` ETL (2026-12-27 14:37)
-- **Son Güncelleme:** 2026-12-27 14:37
-- **Doğrulama Özeti:** `pytest -v` 3/3 geçti, `ruff check src tests` 0 hata, gerçek `freMTPL2` ETL 678,013 poliçe yükledi (`reports/faz1_etl_report.md`).
+- **Son Tamamlanan Görev:** Faz 2 — Modelleme (GLM/RF/XGBoost), SHAP XAI & EDA (2026-12-27 14:42)
+- **Son Güncelleme:** 2026-12-27 14:42
+- **Doğrulama Özeti:** `pytest -v` 5/5 geçti, `ruff` 0 hata; tam `freMTPL2` (`xgboost_poisson` PoissonDev `0.44857`, ROC-AUC `0.70935`, Decile Lift `7.21x`), 5 SHAP/Lift grafiği üretildi (`reports/faz2_modeling_report.md`).
 - **Durum:** Hazır / Temiz
