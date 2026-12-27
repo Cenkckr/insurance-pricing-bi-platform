@@ -134,3 +134,10 @@ Bu dosya; seanslar boyunca tamamlanan kilometre taşlarını, mimari kararları,
 - **Durum:** Tamamlandı
 - **Canlı Adres:** `https://cenkckr-insurance-pricing-bi-platform-appstreamlit-app-pvwtsd.streamlit.app/` (5 sekmenin tamamı 0 exception ile tarayıcıda doğrulandı)
 - **Değişen / Eklenen Dosyalar:** `README.md` (Live Demo rozeti), `Canli_Web_App.url` (çift tık canlı kısayol), `backlog.md` (8 Done sınırı korunarak en eski kayıt rotasyona uğradı), `backlog-log.md`, `reports/PROGRESS.md`.
+
+---
+
+## [2026-12-27 16:40] — UI Makyajı & Karanlık Mod (Akur8 × Sigortam.net)
+- **Durum:** Tamamlandı
+- **Benchmark:** `akur8.com` (koyu lacivert/camgöbeği kurumsal aktüeryal hero, trust pill'ler) ve `sigortam.net` (3'lü karşılaştırmalı teklif kartları, vurgulu önerilen kart, sıcak turuncu rozetler, Inter tipografi).
+- **Değişen / Oluşturulan Dosyalar:** `app/theme.py` (LIGHT/DARK token + CSS + HTML kart bileşenleri + `style_plotly_fig`), `app/streamlit_app.py` (Karanlık Mod toggle, 3 hızlı risk profili, kırpılmasız KPI/Teklif kartları, 5 sekmede tam tema uyumu), `.streamlit/config.toml`, `tests/test_app_e2e.py`.

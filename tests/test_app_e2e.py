@@ -6,6 +6,14 @@ from pathlib import Path
 
 from streamlit.testing.v1 import AppTest
 
+from app.theme import (
+    DARK_THEME,
+    LIGHT_THEME,
+    build_theme_css,
+    render_hero_html,
+    render_kpi_grid_html,
+    render_quote_cards_html,
+)
 from src.config import PROJECT_ROOT
 from src.pipeline import bootstrap_cloud_demo, run_full_pipeline
 from src.scoring import load_pricing_models, score_policy
@@ -82,10 +90,37 @@ def test_bootstrap_cloud_demo_isolated(tmp_path: Path) -> None:
     assert (Path(res["models_dir"]) / "sev_xgboost.joblib").exists()
 
 
+def test_theme_css_and_html_builders() -> None:
+    sample_cards = [
+        {"label": "Policies", "value": "678,013", "delta": "Active", "accent": "#0077B6", "tone": "info"},
+        {"label": "Loss Ratio", "value": "94.19%", "delta": "+9.2 pp", "accent": "#DC2626", "tone": "neg"},
+    ]
+    sample_scored = {
+        "glm": {"frequency": 0.08, "claim_probability": 0.077, "severity": 1500.0, "pure_premium": 120.0, "expected_loss": 120.0, "technical_quote": 160.0},
+        "xgboost": {"frequency": 0.11, "claim_probability": 0.104, "severity": 1400.0, "pure_premium": 154.0, "expected_loss": 154.0, "technical_quote": 205.33},
+        "xgboost_tweedie": {"pure_premium": 148.0, "expected_loss": 148.0, "technical_quote": 197.33},
+        "risk_tier": "Moderate Risk",
+        "risk_index_vs_portfolio": 1.02,
+    }
+    for theme, is_dark in [(LIGHT_THEME, False), (DARK_THEME, True)]:
+        css = build_theme_css(theme)
+        assert theme["canvas"] in css
+        assert theme["card"] in css
+        hero = render_hero_html(theme, is_dark, False, "678,013")
+        assert "Insurance Pricing" in hero
+        kpis = render_kpi_grid_html(sample_cards, theme)
+        assert "678,013" in kpis and "94.19%" in kpis
+        quotes = render_quote_cards_html(sample_scored, 1.0, 0.25, theme)
+        assert "GLM Baseline" in quotes and "XGBoost 2-Aşamalı" in quotes and "XGBoost Tweedie" in quotes
+
+
 def test_streamlit_app_smoke_renders_without_exception() -> None:
     app_path = PROJECT_ROOT / "app" / "streamlit_app.py"
     at = AppTest.from_file(str(app_path), default_timeout=60)
     at.run()
-    assert len(at.exception) == 0, f"Streamlit exceptions: {at.exception}"
-    assert len(at.title) >= 1
-    assert "Insurance Pricing" in at.title[0].value
+    assert len(at.exception) == 0, f"Streamlit Light Mode exceptions: {at.exception}"
+
+    # Verify Dark Mode toggle runs cleanly without exceptions
+    if at.toggle:
+        at.toggle[0].set_value(True).run()
+        assert len(at.exception) == 0, f"Streamlit Dark Mode exceptions: {at.exception}"

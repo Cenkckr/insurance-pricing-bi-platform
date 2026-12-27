@@ -10,7 +10,7 @@
 ## 📝 Canlı Çalışma Notları (Active Workspace Log)
 *(Aktif görev yürütülürken buraya yazılır; görev doğrulanıp kapanınca aşağıdaki 4 satıra sıfırlanır)*
 
-- **Son Tamamlanan Görev:** Canlı Streamlit Cloud Rozeti & `Canli_Web_App.url` Kısayolu (2026-12-27 16:35)
-- **Son Güncelleme:** 2026-12-27 16:35
-- **Doğrulama Özeti:** Canlı app (`pvwtsd.streamlit.app`) 5 sekmede 0 hata ile doğrulandı; `README.md` rozet ve `Canli_Web_App.url` eklendi.
+- **Son Tamamlanan Görev:** UI Makyajı & Karanlık Mod (`app/theme.py` + `app/streamlit_app.py`) (2026-12-27 16:40)
+- **Son Güncelleme:** 2026-12-27 16:40
+- **Doğrulama Özeti:** `ruff` 0 hata, `pytest` 14/14 (Aydınlık + Karanlık mod `AppTest` dahil); commit/push ve canlı görsel doğrulama sırada.
 - **Durum:** Hazır / Temiz
