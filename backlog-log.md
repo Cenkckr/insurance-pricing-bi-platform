@@ -10,7 +10,7 @@
 ## 📝 Canlı Çalışma Notları (Active Workspace Log)
 *(Aktif görev yürütülürken buraya yazılır; görev doğrulanıp kapanınca aşağıdaki 4 satıra sıfırlanır)*
 
-- **Son Tamamlanan Görev:** Faz 4 — Ürünleştirme (Streamlit, Pipeline, E2E Testler, 6 Başlıklı `README.md`, `@verifier`) (2026-12-27 14:54)
-- **Son Güncelleme:** 2026-12-27 14:54
-- **Doğrulama Özeti:** `pytest -v` 9/9 geçti (`11.80s`), `ruff check src tests app` 0 hata, `@verifier` tüm kontroller PASS, test izolasyonu doğrulandı (`total_policies: 678013`).
+- **Son Tamamlanan Görev:** v1.1 Yükseltme — Tweedie, Large-Loss/Balance, 5-Fold CV, PSI/Fraud Governance, What-If Simülatörü, 5 Sekmeli Streamlit & PG16 CI (2026-12-27 15:10)
+- **Son Güncelleme:** 2026-12-27 15:10
+- **Doğrulama Özeti:** `ruff check src tests app` 0 hata, `pytest -v` 12/12 geçti (`14.36s`), `@verifier` 0 bulgu PASS (`XGBoost Calibrated` Norm. Gini `0.3490`, Stress PSI `2.41643`, SIU `465` vaka).
 - **Durum:** Hazır / Temiz

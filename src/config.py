@@ -33,6 +33,11 @@ SYNTHETIC_DEFAULT_N: int = 5000
 RANDOM_SEED: int = 42
 OPENML_FREQ_ID: int = 41214
 OPENML_SEV_ID: int = 41215
+LARGE_LOSS_CAP: float = 50_000.0
+TWEEDIE_POWER: float = 1.5
+PSI_AMBER_THRESHOLD: float = 0.10
+PSI_RED_THRESHOLD: float = 0.25
+DEFAULT_PRICE_ELASTICITY: float = -0.35
 
 # French INSEE region codes used in freMTPL2
 REGION_NAME_MAP: dict[str, str] = {

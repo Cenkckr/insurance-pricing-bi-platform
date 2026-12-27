@@ -1,4 +1,4 @@
-# Faz 2 Modelleme & XAI Doğrulama Raporu
+# Faz 2 Modelleme & XAI Doğrulama Raporu (v1.1)
 
 ## 1. Eğitim / Test Ayrımı (Veri Sızıntısız)
 
@@ -10,9 +10,12 @@
 | Şiddet Eğitim Seti (`claim_amount > 0`) | 19,955 |
 | Şiddet Test Seti (`claim_amount > 0`) | 4,989 |
 | Özellik Sayısı | 9 |
+| Büyük Hasar Kırpma Eşiği | €50,000 |
+| Eğitim Seti Büyük Hasar Sayısı / Yükleme | 68 / `1.3283x` |
+| Eğitim Seti Balance Kalibrasyon Faktörü | `1.0693x` |
 | Seed | 42 |
 
-> Tüm ön işleme adımları (`StandardScaler`, `OneHotEncoder`) `sklearn.pipeline.Pipeline` içinde yalnızca eğitim setinde `fit` edilmiştir; `policy_id` kesişimi `0` olarak doğrulanmıştır.
+> Tüm ön işleme adımları (`StandardScaler`, `OneHotEncoder`), büyük hasar yükleme faktörü ve balance kalibrasyon çarpanı yalnızca eğitim setinde `fit` edilmiştir; `policy_id` kesişimi `0` olarak doğrulanmıştır.
 
 ## 2. Frekans Modelleri (`target = claim_count / exposure`, weight=`exposure`)
 
@@ -29,13 +32,17 @@
 | `glm_gamma` | 1.45210 | 6,607.66 | 1,911.68 | 1,225.32 | 2,255.29 | 1,942.49 |
 | `random_forest_log` | 2.07318 | 6,646.92 | 1,247.08 | 341.95 | 970.38 | 1,942.49 |
 | `xgboost_gamma` | 1.45684 | 6,599.95 | 1,548.16 | 769.11 | 1,772.17 | 1,942.49 |
+| `xgboost_gamma_capped` | 1.45963 | 6,590.28 | 1,463.90 | 676.18 | 1,652.62 | 1,942.49 |
 
-## 4. Bileşik Saf Prim Karşılaştırması & Decile Lift (Test Seti)
+## 4. Bileşik Saf Prim Karşılaştırması, Tweedie & Decile Lift (Test Seti)
 
-| Portföy Modeli | Gerçek Toplam Hasar | Tahmini Toplam Hasar | A/E Oranı | MAE | RMSE |
-|---|---:|---:|---:|---:|---:|
-| `GLM Baseline (Poisson x Gamma)` | 10,285,497.32 | 12,039,902.43 | 0.8543 | 153.21 | 1,532.60 |
-| `XGBoost (Poisson x Gamma)` | 10,285,497.32 | 9,434,947.91 | 1.0901 | 135.19 | 1,530.83 |
+| Portföy Modeli | Gerçek Toplam Hasar | Tahmini Toplam Hasar | A/E Oranı | Tweedie Dev. | Norm. Gini | MAE | RMSE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `GLM Baseline (Poisson x Gamma)` | 10,285,497.32 | 12,039,902.43 | 0.8543 | 77.2552 | 0.2562 | 153.21 | 1,532.60 |
+| `XGBoost (Poisson x Gamma)` | 10,285,497.32 | 9,434,947.91 | 1.0901 | 75.3864 | 0.3439 | 135.19 | 1,530.83 |
+| `XGBoost Calibrated (Large-Loss + Balance)` | 10,285,497.32 | 12,424,935.91 | 0.8278 | 75.3467 | 0.3490 | 154.13 | 1,530.26 |
+| `GLM Tweedie (p=1.5)` | 10,285,497.32 | 12,458,706.48 | 0.8256 | 77.4554 | 0.2665 | 155.64 | 1,538.33 |
+| `XGBoost Tweedie (p=1.5)` | 10,285,497.32 | 8,196,715.86 | 1.2548 | 77.2446 | 0.3248 | 127.58 | 1,530.89 |
 
 **XGBoost Decile 10 / Decile 1 Lift Oranı:** `7.21x`
 
@@ -51,6 +58,13 @@
 | 8 | 13,560 | 6,394.76 | 143.08 | 157.53 |
 | 9 | 13,560 | 6,138.97 | 235.42 | 208.75 |
 | 10 | 13,561 | 5,967.85 | 443.05 | 454.62 |
+
+### 5-Fold Çapraz Doğrulama Kararlılığı (Eğitim Seti İçi)
+
+| Model | Fold | Poisson Deviance (mean ± std) | ROC-AUC (mean ± std) |
+|---|---:|---:|---:|
+| `glm_poisson` | 5 | 0.45805 ± 0.00157 | 0.68807 ± 0.00295 |
+| `xgboost_poisson` | 5 | 0.44699 ± 0.00172 | 0.70630 ± 0.00397 |
 
 ## 5. SHAP Açıklanabilirlik (XAI) Bulguları
 
@@ -77,3 +91,5 @@ Test setinden deterministik örneklem kullanılarak XGBoost Frekans (`n=2,000`) 
 - `shap_sev_summary_bar.png` — Şiddet XGBoost Global Özellik Önemi
 - `shap_local_high_risk_waterfall.png` — Yüksek Riskli Örnek Poliçe Lokal SHAP Waterfall
 - `pure_premium_decile_lift.png` — Gerçek vs Tahmini Saf Prim Decile Lift
+- `double_lift_glm_vs_xgb.png` — XGBoost vs GLM Double-Lift Karşılaştırması
+- `lorenz_gini_curves.png` — Aktüeryal Lorenz Eğrileri & Normalize Gini

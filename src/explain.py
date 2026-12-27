@@ -148,6 +148,69 @@ def _plot_decile_lift(metrics_path: Path, out_path: Path) -> None:
     plt.close(fig)
 
 
+def _plot_double_lift(metrics_path: Path, out_path: Path) -> None:
+    if not metrics_path.exists():
+        return
+    data = json.loads(metrics_path.read_text(encoding="utf-8"))
+    rows = data.get("double_lift_glm_vs_xgb", [])
+    if not rows:
+        return
+    buckets = [int(r["bucket"]) for r in rows]
+    actual = [float(r["actual_pure_premium"]) for r in rows]
+    glm_p = [float(r["glm_pure_premium"]) for r in rows]
+    xgb_p = [float(r["xgb_pure_premium"]) for r in rows]
+
+    fig, ax = plt.subplots(figsize=(10, 5.5))
+    ax.plot(buckets, actual, marker="o", linewidth=2.4, color="#0f2942", label="Gerçek Saf Prim")
+    ax.plot(buckets, xgb_p, marker="s", linewidth=2.0, linestyle="--", color="#1f9d8b", label="XGBoost (Two-Stage)")
+    ax.plot(buckets, glm_p, marker="^", linewidth=2.0, linestyle=":", color="#d95f02", label="GLM Baseline")
+    ax.set_xticks(buckets)
+    ax.set_xticklabels([f"B{b}" for b in buckets])
+    ax.set_xlabel("Sıralama Sepeti (XGBoost / GLM Oranı — Düşükten Yükseğe)")
+    ax.set_ylabel("Saf Prim (€ / Exposure)")
+    ax.set_title("Double-Lift Chart: XGBoost vs GLM Baseline (Test Seti)", fontsize=12, fontweight="bold")
+    ax.legend(frameon=True, facecolor="white")
+    ax.grid(True, linestyle="--", alpha=0.35)
+    fig.tight_layout()
+    fig.savefig(out_path, dpi=150)
+    plt.close(fig)
+
+
+def _plot_lorenz_gini(metrics_path: Path, out_path: Path) -> None:
+    if not metrics_path.exists():
+        return
+    data = json.loads(metrics_path.read_text(encoding="utf-8"))
+    curves = data.get("lorenz_curves", {})
+    combined = data.get("combined_pure_premium", {})
+    if not curves:
+        return
+
+    style_map = {
+        "GLM Baseline": ("#d95f02", ":", combined.get("GLM Baseline (Poisson x Gamma)", {}).get("normalized_gini", 0.0)),
+        "XGBoost Two-Stage": ("#1d6fa5", "-", combined.get("XGBoost (Poisson x Gamma)", {}).get("normalized_gini", 0.0)),
+        "XGBoost Tweedie": ("#1f9d8b", "--", combined.get("XGBoost Tweedie (p=1.5)", {}).get("normalized_gini", 0.0)),
+    }
+
+    fig, ax = plt.subplots(figsize=(8.5, 6.2))
+    ax.plot([0, 1], [0, 1], color="#94a3b8", linestyle="-.", linewidth=1.2, label="Rastgele Sıralama (Gini = 0.000)")
+    for label, pts in curves.items():
+        if not pts:
+            continue
+        xs = [float(p["exposure_share"]) for p in pts]
+        ys = [float(p["loss_share"]) for p in pts]
+        color, ls, gini_val = style_map.get(label, ("#0f2942", "-", 0.0))
+        ax.plot(xs, ys, color=color, linestyle=ls, linewidth=2.2, label=f"{label} (Norm. Gini = {gini_val:.3f})")
+
+    ax.set_xlabel("Kümülatif Maruziyet Payı (Exposure Share)")
+    ax.set_ylabel("Kümülatif Gerçek Hasar Payı (Loss Share)")
+    ax.set_title("Aktüeryal Lorenz Eğrileri & Normalize Gini (Test Seti)", fontsize=12, fontweight="bold")
+    ax.legend(loc="upper left", frameon=True, facecolor="white")
+    ax.grid(True, linestyle="--", alpha=0.35)
+    fig.tight_layout()
+    fig.savefig(out_path, dpi=150)
+    plt.close(fig)
+
+
 def _append_xai_section(
     report_path: Path,
     freq_top: list[dict],
@@ -190,6 +253,8 @@ def _append_xai_section(
         "- `shap_sev_summary_bar.png` — Şiddet XGBoost Global Özellik Önemi",
         "- `shap_local_high_risk_waterfall.png` — Yüksek Riskli Örnek Poliçe Lokal SHAP Waterfall",
         "- `pure_premium_decile_lift.png` — Gerçek vs Tahmini Saf Prim Decile Lift",
+        "- `double_lift_glm_vs_xgb.png` — XGBoost vs GLM Double-Lift Karşılaştırması",
+        "- `lorenz_gini_curves.png` — Aktüeryal Lorenz Eğrileri & Normalize Gini",
     ])
     report_path.write_text(existing.rstrip() + "\n" + "\n".join(lines) + "\n", encoding="utf-8")
 
@@ -262,8 +327,11 @@ def generate_xai_artifacts(
         color="#d95f02",
     )
 
-    # 4. Decile Lift Chart
-    _plot_decile_lift(models_dir / "model_metrics.json", figures_dir / "pure_premium_decile_lift.png")
+    # 4. Decile Lift, Double-Lift & Lorenz/Gini Charts
+    metrics_json_path = models_dir / "model_metrics.json"
+    _plot_decile_lift(metrics_json_path, figures_dir / "pure_premium_decile_lift.png")
+    _plot_double_lift(metrics_json_path, figures_dir / "double_lift_glm_vs_xgb.png")
+    _plot_lorenz_gini(metrics_json_path, figures_dir / "lorenz_gini_curves.png")
 
     top_summary = {
         "n_freq_sample": n_freq,

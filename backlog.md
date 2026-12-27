@@ -9,8 +9,8 @@
 ## 🚀 Aktif / Yürütülen Görev (In Progress)
 *(Şu an üzerinde çalışılan tek odak görevi)*
 
-- **Aktif Görev:** Yok (Tüm fazlar — Faz 0, 1, 2, 3 ve 4 tamamlandı ve `@verifier` tarafından doğrulandı).
-- **Sonraki Odak:** Yok (Proje GitHub portföy teslimine hazır; istenirse CV-bot kaydı ve `git push` onayı bekleniyor).
+- **Aktif Görev:** Yok (v1.1 yükseltmesi dahil tüm fazlar tamamlandı ve `@verifier` tarafından 0 bulgu ile doğrulandı).
+- **Sonraki Odak:** Yok (Proje GitHub'a push edilmeye ve portföy paylaşımına hazır).
 
 ---
 
@@ -40,6 +40,7 @@
 ## ✅ Tamamlanan Görevler Arşivi (Done)
 *(Yalnızca son 8 görev — detaylar ve eskiler `reports/PROGRESS.md` içinde)*
 
+- [x] **[2026-12-27 15:10] v1.1 Yükseltme — Tweedie, Large-Loss/Balance, Double-Lift/Lorenz, 5-Fold CV, PSI/Fraud Governance, What-If & PG16 CI:** `src/train.py`, `src/explain.py`, `src/monitoring.py`, `src/simulator.py`, `src/verify_postgres.py`, `.github/workflows/ci.yml`, `.streamlit/config.toml`, 5 sekmeli `app/streamlit_app.py`, `bi/POWERBI_BUILD_CHECKLIST.md`, `tests/test_v1_1_upgrades.py` ve `README.md` güncellendi; `ruff` 0 hata, `pytest` 12/12, `@verifier` 0 bulgu PASS.
 - [x] **[2026-12-27 14:54] Faz 4 — Ürünleştirme, E2E Testler, README & `@verifier`:** Test izolasyonu düzeltildi, `src/scoring.py`, `src/pipeline.py`, `app/streamlit_app.py`, `tests/test_app_e2e.py` ve 6 başlıklı `README.md` oluşturuldu; `pytest` 9/9, `ruff` 0 hata ve bağımsız `@verifier` denetimi PASS.
 - [x] **[2026-12-27 14:46] Faz 3 — Power BI DAX, BI Export & Yönetici Görselleri:** `bi/dax_measures.md`, `src/bi_export.py`, `tests/test_bi_export.py` oluşturuldu; 7 Power BI CSV (`data/processed/bi_export/`) ve görsel QA'dan geçmiş 3 KPI dashboard PNG (`bi/screenshots/`) üretildi, pytest 7/7 ve ruff 0 hata ile geçti (`reports/faz3_bi_report.md`).
 - [x] **[2026-12-27 14:42] Faz 2 — Modelleme, SHAP XAI & EDA:** `src/train.py`, `src/explain.py`, `notebooks/01_eda_fremtpl2.ipynb`, `tests/test_ml_xai.py` eklendi; tam `freMTPL2` (542,410 train / 135,603 test) üzerinde GLM/RF/XGBoost eğitildi (`xgboost_poisson` ROC-AUC `0.70935`, Decile 10/1 Lift `7.21x`), 5 SHAP/Lift grafiği üretildi, pytest 5/5 ve ruff 0 hata ile geçti (`reports/faz2_modeling_report.md`).

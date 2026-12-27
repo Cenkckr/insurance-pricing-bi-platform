@@ -21,6 +21,7 @@ from src.config import (
 )
 from src.etl import run_etl
 from src.explain import generate_xai_artifacts
+from src.monitoring import run_governance_audit
 from src.train import train_all_models
 
 
@@ -72,6 +73,16 @@ def run_full_pipeline(
         seed=seed,
     )
 
+    # Governance: PSI/CSI drift, stress-shift, segment calibration & SIU fraud triage
+    governance_summary = run_governance_audit(
+        df=df,
+        models_dir=Path(models_dir),
+        figures_dir=Path(figures_dir),
+        report_path=reports_dir / "v1_1_governance_report.md",
+        governance_json_path=(reports_dir / "governance_metrics.json") if write_tracked_jsons else None,
+        seed=seed,
+    )
+
     # Faz 3: Power BI CSV Export & Executive Dashboard Screenshots
     bi_counts = generate_bi_assets(
         db_url=resolved_db_url,
@@ -85,6 +96,7 @@ def run_full_pipeline(
         "portfolio_kpi": kpis["vw_portfolio_kpi_summary"].iloc[0].to_dict(),
         "model_results": model_results,
         "shap_summary": shap_summary,
+        "governance_summary": governance_summary,
         "bi_csv_counts": bi_counts,
     }
 

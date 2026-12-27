@@ -43,14 +43,22 @@ def test_train_pipeline_all_models_and_serialization(synthetic_clean_df, tmp_pat
         df=synthetic_clean_df,
         models_dir=models_dir,
         report_path=report_path,
+        n_cv_splits=3,
         seed=42,
     )
 
     assert report_path.exists()
     assert (models_dir / "model_metrics.json").exists()
     assert set(results["frequency_models"].keys()) == {"glm_poisson", "random_forest", "xgboost_poisson"}
-    assert set(results["severity_models"].keys()) == {"glm_gamma", "random_forest_log", "xgboost_gamma"}
+    assert set(results["severity_models"].keys()) == {
+        "glm_gamma",
+        "random_forest_log",
+        "xgboost_gamma",
+        "xgboost_gamma_capped",
+    }
     assert len(results["decile_lift_xgboost"]) == 10
+    assert len(results["double_lift_glm_vs_xgb"]) == 10
+    assert len(results["combined_pure_premium"]) == 5
 
     for m in results["frequency_models"].values():
         assert np.isfinite(m["poisson_deviance"]) and m["poisson_deviance"] > 0
@@ -100,6 +108,8 @@ def test_train_pipeline_all_models_and_serialization(synthetic_clean_df, tmp_pat
         "shap_sev_summary_bar.png",
         "shap_local_high_risk_waterfall.png",
         "pure_premium_decile_lift.png",
+        "double_lift_glm_vs_xgb.png",
+        "lorenz_gini_curves.png",
     ]
     for fname in expected_pngs:
         fpath = figures_dir / fname

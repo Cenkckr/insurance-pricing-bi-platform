@@ -1,0 +1,398 @@
+{
+  "temporal_2023_vs_2024": {
+    "score_psi": {
+      "psi": 3e-05,
+      "status": "Stable"
+    },
+    "feature_csi": {
+      "veh_power": {
+        "psi": 1e-05,
+        "status": "Stable"
+      },
+      "veh_age": {
+        "psi": 5e-05,
+        "status": "Stable"
+      },
+      "driv_age": {
+        "psi": 2e-05,
+        "status": "Stable"
+      },
+      "bonus_malus": {
+        "psi": 1e-05,
+        "status": "Stable"
+      },
+      "density": {
+        "psi": 4e-05,
+        "status": "Stable"
+      }
+    }
+  },
+  "stress_shift_verification": {
+    "score_psi": {
+      "psi": 2.41643,
+      "status": "Significant Drift"
+    },
+    "feature_csi": {
+      "veh_power": {
+        "psi": 1e-05,
+        "status": "Stable"
+      },
+      "veh_age": {
+        "psi": 5e-05,
+        "status": "Stable"
+      },
+      "driv_age": {
+        "psi": 0.33964,
+        "status": "Significant Drift"
+      },
+      "bonus_malus": {
+        "psi": 9.96376,
+        "status": "Significant Drift"
+      },
+      "density": {
+        "psi": 4e-05,
+        "status": "Stable"
+      }
+    }
+  },
+  "segment_calibration": {
+    "driv_age_band": [
+      {
+        "segment": "18-24",
+        "policy_count": 6130,
+        "exposure": 2567.44,
+        "actual_loss": 705065.4,
+        "predicted_loss": 1030264.82,
+        "ae_ratio": 0.6844,
+        "calibration_flag": "Review"
+      },
+      {
+        "segment": "25-34",
+        "policy_count": 28266,
+        "exposure": 12905.64,
+        "actual_loss": 2170689.0,
+        "predicted_loss": 1760267.43,
+        "ae_ratio": 1.2332,
+        "calibration_flag": "Review"
+      },
+      {
+        "segment": "35-49",
+        "policy_count": 50360,
+        "exposure": 26026.25,
+        "actual_loss": 3595698.41,
+        "predicted_loss": 3161823.5,
+        "ae_ratio": 1.1372,
+        "calibration_flag": "OK"
+      },
+      {
+        "segment": "50-64",
+        "policy_count": 36304,
+        "exposure": 20409.34,
+        "actual_loss": 2565034.72,
+        "predicted_loss": 2409524.17,
+        "ae_ratio": 1.0645,
+        "calibration_flag": "OK"
+      },
+      {
+        "segment": "65+",
+        "policy_count": 14543,
+        "exposure": 9552.8,
+        "actual_loss": 1249009.79,
+        "predicted_loss": 1073068.0,
+        "ae_ratio": 1.164,
+        "calibration_flag": "OK"
+      }
+    ],
+    "bonus_malus_band": [
+      {
+        "segment": "100-125",
+        "policy_count": 5316,
+        "exposure": 1891.48,
+        "actual_loss": 1136951.23,
+        "predicted_loss": 1137935.35,
+        "ae_ratio": 0.9991,
+        "calibration_flag": "OK"
+      },
+      {
+        "segment": "126+",
+        "policy_count": 158,
+        "exposure": 72.94,
+        "actual_loss": 46709.2,
+        "predicted_loss": 65650.72,
+        "ae_ratio": 0.7115,
+        "calibration_flag": "OK"
+      },
+      {
+        "segment": "50 (Max Bonus)",
+        "policy_count": 76750,
+        "exposure": 44822.58,
+        "actual_loss": 4228307.19,
+        "predicted_loss": 3950293.31,
+        "ae_ratio": 1.0704,
+        "calibration_flag": "OK"
+      },
+      {
+        "segment": "51-75",
+        "policy_count": 35055,
+        "exposure": 16933.33,
+        "actual_loss": 3071427.62,
+        "predicted_loss": 2632565.87,
+        "ae_ratio": 1.1667,
+        "calibration_flag": "OK"
+      },
+      {
+        "segment": "76-99",
+        "policy_count": 18324,
+        "exposure": 7741.13,
+        "actual_loss": 1802102.08,
+        "predicted_loss": 1648502.67,
+        "ae_ratio": 1.0932,
+        "calibration_flag": "OK"
+      }
+    ],
+    "area_code": [
+      {
+        "segment": "A",
+        "policy_count": 20678,
+        "exposure": 12251.39,
+        "actual_loss": 1412943.43,
+        "predicted_loss": 1198647.14,
+        "ae_ratio": 1.1788,
+        "calibration_flag": "OK"
+      },
+      {
+        "segment": "B",
+        "policy_count": 15021,
+        "exposure": 8451.48,
+        "actual_loss": 893584.42,
+        "predicted_loss": 929041.66,
+        "ae_ratio": 0.9618,
+        "calibration_flag": "OK"
+      },
+      {
+        "segment": "C",
+        "policy_count": 38447,
+        "exposure": 20957.19,
+        "actual_loss": 2325365.56,
+        "predicted_loss": 2497156.75,
+        "ae_ratio": 0.9312,
+        "calibration_flag": "OK"
+      },
+      {
+        "segment": "D",
+        "policy_count": 30404,
+        "exposure": 15445.92,
+        "actual_loss": 2546671.43,
+        "predicted_loss": 2407522.4,
+        "ae_ratio": 1.0578,
+        "calibration_flag": "OK"
+      },
+      {
+        "segment": "E",
+        "policy_count": 27587,
+        "exposure": 12771.27,
+        "actual_loss": 2773194.41,
+        "predicted_loss": 2195117.0,
+        "ae_ratio": 1.2633,
+        "calibration_flag": "Review"
+      },
+      {
+        "segment": "F",
+        "policy_count": 3466,
+        "exposure": 1584.22,
+        "actual_loss": 333738.07,
+        "predicted_loss": 207462.96,
+        "ae_ratio": 1.6087,
+        "calibration_flag": "Review"
+      }
+    ]
+  },
+  "fraud_triage": {
+    "total_claim_policies": 24944,
+    "high_priority_count": 465,
+    "medium_priority_count": 316,
+    "high_priority_amount": 23105743.18,
+    "top_cases": [
+      {
+        "policy_id": 4169019,
+        "region_code": "R82",
+        "driv_age": 27,
+        "bonus_malus": 100,
+        "claim_count": 1,
+        "claim_amount": 276643.0,
+        "pred_severity": 2017.09,
+        "severity_ratio": 137.149,
+        "anomaly_score": 0.0828,
+        "triage_tier": "High Priority (SIU)"
+      },
+      {
+        "policy_id": 4138268,
+        "region_code": "R53",
+        "driv_age": 70,
+        "bonus_malus": 50,
+        "claim_count": 1,
+        "claim_amount": 181204.0,
+        "pred_severity": 1412.04,
+        "severity_ratio": 128.327,
+        "anomaly_score": 0.0231,
+        "triage_tier": "High Priority (SIU)"
+      },
+      {
+        "policy_id": 3122016,
+        "region_code": "R82",
+        "driv_age": 40,
+        "bonus_malus": 63,
+        "claim_count": 1,
+        "claim_amount": 774411.5,
+        "pred_severity": 11188.36,
+        "severity_ratio": 69.216,
+        "anomaly_score": 0.0258,
+        "triage_tier": "High Priority (SIU)"
+      },
+      {
+        "policy_id": 1096763,
+        "region_code": "R24",
+        "driv_age": 27,
+        "bonus_malus": 90,
+        "claim_count": 1,
+        "claim_amount": 255013.03,
+        "pred_severity": 3798.67,
+        "severity_ratio": 67.132,
+        "anomaly_score": 0.0584,
+        "triage_tier": "High Priority (SIU)"
+      },
+      {
+        "policy_id": 2206511,
+        "region_code": "R24",
+        "driv_age": 31,
+        "bonus_malus": 51,
+        "claim_count": 1,
+        "claim_amount": 241171.16,
+        "pred_severity": 3748.0,
+        "severity_ratio": 64.347,
+        "anomaly_score": 0.0446,
+        "triage_tier": "High Priority (SIU)"
+      },
+      {
+        "policy_id": 2125576,
+        "region_code": "R24",
+        "driv_age": 49,
+        "bonus_malus": 50,
+        "claim_count": 1,
+        "claim_amount": 115484.11,
+        "pred_severity": 1885.28,
+        "severity_ratio": 61.256,
+        "anomaly_score": 0.0292,
+        "triage_tier": "High Priority (SIU)"
+      },
+      {
+        "policy_id": 2202813,
+        "region_code": "R22",
+        "driv_age": 26,
+        "bonus_malus": 68,
+        "claim_count": 1,
+        "claim_amount": 203172.0,
+        "pred_severity": 3643.69,
+        "severity_ratio": 55.76,
+        "anomaly_score": 0.0666,
+        "triage_tier": "High Priority (SIU)"
+      },
+      {
+        "policy_id": 3150210,
+        "region_code": "R24",
+        "driv_age": 61,
+        "bonus_malus": 54,
+        "claim_count": 1,
+        "claim_amount": 281897.49,
+        "pred_severity": 5130.1,
+        "severity_ratio": 54.95,
+        "anomaly_score": 0.0612,
+        "triage_tier": "High Priority (SIU)"
+      },
+      {
+        "policy_id": 3068252,
+        "region_code": "R11",
+        "driv_age": 41,
+        "bonus_malus": 85,
+        "claim_count": 1,
+        "claim_amount": 86719.2,
+        "pred_severity": 1596.41,
+        "severity_ratio": 54.321,
+        "anomaly_score": 0.0211,
+        "triage_tier": "High Priority (SIU)"
+      },
+      {
+        "policy_id": 158309,
+        "region_code": "R24",
+        "driv_age": 46,
+        "bonus_malus": 50,
+        "claim_count": 1,
+        "claim_amount": 301635.49,
+        "pred_severity": 5592.08,
+        "severity_ratio": 53.94,
+        "anomaly_score": 0.0184,
+        "triage_tier": "High Priority (SIU)"
+      },
+      {
+        "policy_id": 5033465,
+        "region_code": "R94",
+        "driv_age": 33,
+        "bonus_malus": 80,
+        "claim_count": 2,
+        "claim_amount": 201145.0,
+        "pred_severity": 1910.69,
+        "severity_ratio": 52.637,
+        "anomaly_score": 0.0974,
+        "triage_tier": "High Priority (SIU)"
+      },
+      {
+        "policy_id": 3196736,
+        "region_code": "R24",
+        "driv_age": 33,
+        "bonus_malus": 72,
+        "claim_count": 1,
+        "claim_amount": 186584.15,
+        "pred_severity": 3587.34,
+        "severity_ratio": 52.012,
+        "anomaly_score": 0.0523,
+        "triage_tier": "High Priority (SIU)"
+      },
+      {
+        "policy_id": 105098,
+        "region_code": "R93",
+        "driv_age": 35,
+        "bonus_malus": 64,
+        "claim_count": 2,
+        "claim_amount": 152666.39,
+        "pred_severity": 1472.03,
+        "severity_ratio": 51.856,
+        "anomaly_score": 0.122,
+        "triage_tier": "High Priority (SIU)"
+      },
+      {
+        "policy_id": 3049203,
+        "region_code": "R52",
+        "driv_age": 52,
+        "bonus_malus": 55,
+        "claim_count": 1,
+        "claim_amount": 65181.79,
+        "pred_severity": 1288.82,
+        "severity_ratio": 50.575,
+        "anomaly_score": 0.0543,
+        "triage_tier": "High Priority (SIU)"
+      },
+      {
+        "policy_id": 5055089,
+        "region_code": "R72",
+        "driv_age": 33,
+        "bonus_malus": 57,
+        "claim_count": 1,
+        "claim_amount": 85552.27,
+        "pred_severity": 1741.91,
+        "severity_ratio": 49.114,
+        "anomaly_score": 0.0369,
+        "triage_tier": "High Priority (SIU)"
+      }
+    ]
+  }
+}

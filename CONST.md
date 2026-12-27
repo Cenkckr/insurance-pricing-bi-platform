@@ -17,7 +17,8 @@
 - **Birincil Veri Seti ve Test Modu:** Ana veri seti OpenML French MTPL (`freMTPL2freq` ID `41214` + `freMTPL2sev` ID `41215`) verisidir. Hızlı CI/pytest için deterministik sentetik fallback (`--mode synthetic`) her zaman çalışır durumda tutulur.
 - **Veritabanı Uyumluluğu:** Hedef veri ambarı PostgreSQL 16'dır (`docker-compose.yml`). Yerel geliştirme ve otomatik testler için SQLite 3 fallback kullanılır. `sql/schema.sql` ve `sql/kpi_views.sql` **hem PostgreSQL hem SQLite üzerinde hatasız** çalışacak ANSI SQL sözdizimiyle yazılır.
 - **Aktüeryal Şeffaflık & Anti-Halüsinasyon:** Hiçbir model metriği, satır sayısı veya iş etkisi yüzdesi uydurulmaz; ölçülmemiş değerler `"ölçülmedi"` olarak işaretlenir. Ham `freMTPL2` verisinde sigortacı tarife primi ve takvim tarihi bulunmadığından `estimated_premium` (deterministik teknik prim yaklaşımı) ve `policy_date` (2023–2024 deterministik poliçe dönemi) türetilmiş zenginleştirme olarak her raporda ve README'de açıkça belirtilir.
-- **Modelleme Disiplini (Veri Sızıntısız Pipeline):** Tüm ön işleme adımları (`ColumnTransformer` / `Pipeline`) yalnızca eğitim setinde `fit` edilir; train/test ayrımı öncesinde hedef sızıntısı yasaktır.
+- **Modelleme Disiplini (Veri Sızıntısız Pipeline):** Tüm ön işleme adımları (`ColumnTransformer` / `Pipeline`) yalnızca eğitim setinde `fit` edilir; train/test ayrımı öncesinde hedef sızıntısı yasaktır. Büyük hasar kırpma yüklemesi (`large_loss_loading`) ve portföy A/E balance kalibrasyonu da **yalnızca eğitim setinden** hesaplanır.
+- **Model Yönetişimi & İzleme (v1.1):** 2023 vs 2024 PSI/CSI drift izleme, sentetik stress-shift doğrulaması, segment A/E kalibrasyonu ve `IsolationForest` tabanlı SIU hasar anomali kuyruğu düzenli raporlanır.
 
 ---
 
@@ -28,6 +29,10 @@
 - `RANDOM_SEED = 42`
 - `OPENML_FREQ_ID = 41214` (`freMTPL2freq`)
 - `OPENML_SEV_ID = 41215` (`freMTPL2sev`)
+- `LARGE_LOSS_CAP = 50000.0` (eğitim seti büyük hasar kırpma eşiği, €)
+- `TWEEDIE_POWER = 1.5` (doğrudan saf prim Tweedie varyans gücü)
+- `PSI_AMBER_THRESHOLD = 0.10` / `PSI_RED_THRESHOLD = 0.25` (drift eşikleri)
+- `DEFAULT_PRICE_ELASTICITY = -0.35` (What-If tarife simülatörü varsayılan elastikiyeti)
 - **Yıldız Şema Tabloları:** `dim_region`, `dim_date`, `dim_policy`, `fact_claims`
 - **SQL KPI Görünümleri:** `vw_portfolio_kpi_summary`, `vw_region_kpi`, `vw_monthly_kpi_trend`, `vw_risk_segment_kpi`
 

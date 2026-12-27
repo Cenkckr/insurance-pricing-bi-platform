@@ -1,11 +1,13 @@
 # Uçtan Uca Sigorta Fiyatlandırma, Hasar Veri Ambarı ve Yönetici BI Platformu
 
-*End-to-End Insurance Pricing, Claim Data Warehouse & Executive BI Platform*
+[![CI](https://github.com/Cenkckr/insurance-pricing-bi-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/Cenkckr/insurance-pricing-bi-platform/actions/workflows/ci.yml)
 
-Açık motor/elementer sigorta poliçe ve hasar verisi (`freMTPL2` OpenML) üzerinde **yıldız şema veri ambarı (PostgreSQL / SQLite fallback)**, **SQL KPI görünümleri (CTE & window function)**, **veri sızıntısız frekans–şiddet modelleme (GLM Baseline, Random Forest, XGBoost)**, **SHAP açıklanabilir yapay zeka (XAI)**, **Power BI DAX ölçü dokümantasyonu**, **yönetici dashboard görselleri** ve **interaktif Streamlit arayüzünü** tek repoda birleştiren portföy projesidir.
+*End-to-End Insurance Pricing, Claim Data Warehouse, Governance & Executive BI Platform*
+
+Açık motor/elementer sigorta poliçe ve hasar verisi (`freMTPL2` OpenML) üzerinde **yıldız şema veri ambarı (PostgreSQL 16 / SQLite fallback)**, **SQL KPI görünümleri (CTE & window function)**, **veri sızıntısız frekans–şiddet ve Tweedie saf prim modelleme (GLM Baseline, Random Forest, XGBoost, Large-Loss/Balance Kalibrasyonu, 5-Fold CV)**, **SHAP açıklanabilir yapay zeka (XAI)**, **PSI/CSI Drift & SIU Fraud Triage Yönetişimi**, **Power BI DAX ölçü dokümantasyonu**, **What-If Tarife Simülatörü** ve **5 sekmeli interaktif Streamlit arayüzünü** tek repoda birleştiren portföy projesidir.
 
 > [!NOTE] Aktüeryal Şeffaflık & Anti-Halüsinasyon Bildirimi
-> - Bu README'deki tüm satır sayıları, veri kalitesi metrikleri, model doğrulama skorları ve görseller **gerçekte çalıştırılmış kodun çıktılarıdır**.
+> - Bu README'deki tüm satır sayıları, veri kalitesi metrikleri, model doğrulama skorları, drift/fraud çıktıları ve görseller **gerçekte çalıştırılmış kodun çıktılarıdır**.
 > - Ham `freMTPL2` veri setinde sigortacı tarife primi ve poliçe takvim tarihi bulunmadığından `estimated_premium` (deterministik aktüeryal teknik prim yaklaşımı) ve `policy_date` (2023–2024 deterministik dönem ataması) türetilmiş zenginleştirmelerdir.
 > - Hızlı test / CI için deterministik sentetik veri modu (`--mode synthetic`) mevcuttur.
 
@@ -13,11 +15,11 @@ Açık motor/elementer sigorta poliçe ve hasar verisi (`freMTPL2` OpenML) üzer
 
 ## 1. Problem Tanımı ve İş Amacı
 
-Motor/elementer sigorta portföylerinde fiyatlandırma (pricing) ve kârlılık yönetimi üç temel soruyu güvenilir biçimde yanıtlamayı gerektirir:
+Motor/elementer sigorta portföylerinde fiyatlandırma (pricing), model yönetişimi ve kârlılık kararları üç temel soruyu güvenilir biçimde yanıtlamayı gerektirir:
 
 1. **Veri & KPI Yönetişimi:** Dağınık poliçe ve hasar kayıtlarını tekil yıldız şema (`dim_region`, `dim_date`, `dim_policy`, `fact_claims`) altında birleştirerek frekans, şiddet, saf prim ve hasar/prim oranını (`Loss Ratio`) bölge, dönem ve risk segmenti kırılımında izlemek.
-2. **Aktüeryal Risk Modelleme:** Sıfır-şişkinlikli hasar frekansını (`Poisson`) ve sağa çarpık hasar şiddetini (`Gamma`) veri sızıntısız boru hattında klasik aktüeryal **GLM** baseline ile **Random Forest** ve **XGBoost** modellerine karşı kıyaslamak.
-3. **Açıklanabilirlik & Karar Desteği:** Model kararlarını **SHAP** (global/lokal) ile şeffaflaştırmak, Power BI **DAX** ölçüleriyle yönetici raporlamasına bağlamak ve **Streamlit** üzerinden canlı poliçe risk/prim incelemesi sunmak.
+2. **Aktüeryal Risk Modelleme & Kalibrasyon:** Sıfır-şişkinlikli hasar frekansını (`Poisson`) ve sağa çarpık ağır kuyruklu hasar şiddetini (`Gamma` + `€50,000` büyük hasar kırpma yüklemesi) klasik **GLM** baseline, **Random Forest**, **XGBoost Two-Stage** ve tek aşamalı **Tweedie (`p=1.5`)** modelleriyle kıyaslamak; **Double-Lift**, **Lorenz/Gini** ve **5-Fold CV** ile kararlılığını doğrulamak.
+3. **Açıklanabilirlik, Drift/Fraud İzleme & Karar Desteği:** Model kararlarını **SHAP** (global/lokal) ile şeffaflaştırmak, **PSI/CSI drift + segment A/E kalibrasyonu + `IsolationForest` SIU hasar anomali kuyruğu** üretmek, **What-If Tarife Simülatörü** ve **Power BI DAX** ölçüleriyle yönetici aksiyonuna bağlamak.
 
 ---
 
@@ -66,6 +68,8 @@ Motor/elementer sigorta portföylerinde fiyatlandırma (pricing) ve kârlılık 
 
 Tüm modeller **80/20 `policy_id` kesişimsiz, `has_claim` tabakalı ayrım** üzerinde (`542,410` train / `135,603` test; şiddet alt kümesi `19,955` train / `4,989` test, `seed = 42`) ve `sklearn.pipeline.Pipeline` içinde yalnızca eğitim setinde `fit` edilerek çalıştırılmıştır ([reports/faz2_modeling_report.md](reports/faz2_modeling_report.md)).
 
+- **Büyük Hasar Kırpma & Kalibrasyon (Eğitim Seti İçi):** `LARGE_LOSS_CAP = €50,000`, eğitim setinde `68` büyük hasar, büyük hasar yükleme faktörü `1.3283x`, Two-Stage Balance kalibrasyon çarpanı `1.0693x`.
+
 ### 3.1 Frekans Modelleri (`target = claim_count / exposure`, weight = `exposure`)
 
 | Model | Poisson Deviance | RMSE | MAE | PR-AUC | ROC-AUC | Gini |
@@ -80,17 +84,28 @@ Tüm modeller **80/20 `policy_id` kesişimsiz, `has_claim` tabakalı ayrım** ü
 |---|---:|---:|---:|---:|---:|---:|
 | `glm_gamma` | **`1.45210`** | `6,607.66` | `1,911.68` | `1,225.32` | `2,255.29` | `1,942.49` |
 | `random_forest_log` | `2.07318` | `6,646.92` | `1,247.08` | `341.95` | `970.38` | `1,942.49` |
-| `xgboost_gamma` | `1.45684` | **`6,599.95`** | `1,548.16` | `769.11` | `1,772.17` | `1,942.49` |
+| `xgboost_gamma` | `1.45684` | `6,599.95` | `1,548.16` | `769.11` | `1,772.17` | `1,942.49` |
+| `xgboost_gamma_capped` | `1.45963` | **`6,590.28`** | `1,463.90` | `676.18` | `1,652.62` | `1,942.49` |
 
-### 3.3 Bileşik Saf Prim & Decile Lift (Test Seti)
+### 3.3 Bileşik Saf Prim, Tweedie (`p=1.5`) & Normalize Gini (Test Seti)
 
-| Portföy Modeli | Gerçek Toplam Hasar | Tahmini Toplam Hasar | A/E Oranı | MAE | RMSE |
-|---|---:|---:|---:|---:|---:|
-| `GLM Baseline (Poisson x Gamma)` | `10,285,497.32` | `12,039,902.43` | `0.8543` | `153.21` | `1,532.60` |
-| `XGBoost (Poisson x Gamma)` | `10,285,497.32` | `9,434,947.91` | `1.0901` | **`135.19`** | **`1,530.83`** |
+| Portföy Modeli | Gerçek Toplam Hasar | Tahmini Toplam Hasar | A/E Oranı | Tweedie Dev. | Norm. Gini | MAE | RMSE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `GLM Baseline (Poisson x Gamma)` | `10,285,497.32` | `12,039,902.43` | `0.8543` | `77.2552` | `0.2562` | `153.21` | `1,532.60` |
+| `XGBoost (Poisson x Gamma)` | `10,285,497.32` | `9,434,947.91` | `1.0901` | `75.3864` | `0.3439` | `135.19` | `1,530.83` |
+| `XGBoost Calibrated (Large-Loss + Balance)` | `10,285,497.32` | `12,424,935.91` | `0.8278` | **`75.3467`** | **`0.3490`** | `154.13` | **`1,530.26`** |
+| `GLM Tweedie (p=1.5)` | `10,285,497.32` | `12,458,706.48` | `0.8256` | `77.4554` | `0.2665` | `155.64` | `1,538.33` |
+| `XGBoost Tweedie (p=1.5)` | `10,285,497.32` | `8,196,715.86` | `1.2548` | `77.2446` | `0.3248` | **`127.58`** | `1,530.89` |
 
-- **XGBoost Decile 10 / Decile 1 Lift Oranı:** **`7.21x`** (En düşük risk dilimi D1: `€61.48` → En yüksek risk dilimi D10: `€443.05` gerçek saf prim).
+- **XGBoost Decile 10 / Decile 1 Lift Oranı:** **`7.21x`** (`€61.48` → `€443.05` gerçek saf prim).
+- **5-Fold CV Kararlılığı (Eğitim İçi):** `glm_poisson` PoissonDev `0.45805 ± 0.00157` / ROC-AUC `0.68807 ± 0.00295` | `xgboost_poisson` PoissonDev **`0.44699 ± 0.00172`** / ROC-AUC **`0.70630 ± 0.00397`**.
 - **SHAP Global Top 3:** Frekans (`bonus_malus`, `driv_age`, `density`) | Şiddet (`driv_age`, `veh_age`, `bonus_malus`).
+
+### 3.4 Model Yönetişimi, PSI/CSI Drift & SIU Fraud Triage (`reports/v1_1_governance_report.md`)
+
+- **Zamansal Drift (2023 → 2024):** Predicted Pure Premium **Score PSI = `0.00003`** (`Stable`).
+- **Stress-Shift Doğrulaması:** Kontrollü risk kayması kohortunda (`bonus_malus * 1.25`, `driv_age - 8`) **Score PSI = `2.41643`** (`Significant Drift` alarmı doğrulandı).
+- **SIU Hasar Anomali Kuyruğu (`IsolationForest`, contamination=`2%`):** `24,944` hasarlı poliçeden **`465` Yüksek Öncelikli (SIU)** (`€23,105,743.18`) ve `316` Orta Öncelikli vaka ayrıştırıldı.
 
 ---
 
@@ -98,13 +113,17 @@ Tüm modeller **80/20 `policy_id` kesişimsiz, `has_claim` tabakalı ayrım** ü
 
 ### Power BI DAX & Yönetici Dashboard Görselleri (`bi/`)
 - DAX Ölçü Dokümantasyonu: [bi/dax_measures.md](bi/dax_measures.md)
+- Power BI `.pbix` Kurulum Kontrol Listesi: [bi/POWERBI_BUILD_CHECKLIST.md](bi/POWERBI_BUILD_CHECKLIST.md)
 
 ![Executive KPI Overview](bi/screenshots/01_executive_kpi_overview.png)
 ![Regional Loss Ratio](bi/screenshots/02_regional_loss_ratio_map.png)
 ![Risk Segment Heatmap](bi/screenshots/03_risk_segment_heatmap.png)
 
-### SHAP Açıklanabilirlik & Decile Lift (`reports/figures/`)
+### Aktüeryal Doğrulama, SHAP & Governance (`reports/figures/`)
 
+![Double-Lift GLM vs XGBoost](reports/figures/double_lift_glm_vs_xgb.png)
+![Lorenz Curves & Normalized Gini](reports/figures/lorenz_gini_curves.png)
+![Governance PSI & Calibration](reports/figures/governance_psi_and_calibration.png)
 ![SHAP Frequency Summary](reports/figures/shap_freq_summary_bar.png)
 ![SHAP Frequency Beeswarm](reports/figures/shap_freq_beeswarm.png)
 ![SHAP Severity Summary](reports/figures/shap_sev_summary_bar.png)
@@ -128,7 +147,7 @@ docker compose up -d
 # DATABASE_URL=postgresql+psycopg2://insurance_user:changeme@localhost:5432/insurance_dw
 ```
 
-### Tek Komut Uçtan Uca Boru Hattı (ETL → Modelleme → SHAP → BI Export & PNG)
+### Tek Komut Uçtan Uca Boru Hattı (ETL → Modelleme → SHAP → Governance → BI)
 ```powershell
 # Gerçek OpenML freMTPL2 veri setiyle (678,013 poliçe)
 .\.venv\Scripts\python.exe -m src.pipeline --mode real
@@ -137,12 +156,15 @@ docker compose up -d
 .\.venv\Scripts\python.exe -m src.pipeline --mode synthetic
 ```
 
-### İnteraktif Streamlit Arayüzü, Testler ve Lint
+### 5 Sekmeli Streamlit Uygulaması (Canlı Demo Desteği Dahil), Testler ve Lint
 ```powershell
 .\.venv\Scripts\streamlit.exe run app/streamlit_app.py
 .\.venv\Scripts\python.exe -m pytest -v
 .\.venv\Scripts\ruff.exe check src tests app
 ```
+
+- **Streamlit Community Cloud Deploy:** Uygulama, önceden eğitilmiş artifact yoksa arayüzde tek tıkla **"Hızlı Demo Verisiyle Başlat (Sentetik 2,500 Poliçe)"** butonu sunar; doğrudan GitHub reposundan `app/streamlit_app.py` giriş noktasıyla deploy edilebilir.
+- **GitHub Actions CI:** Her `push`/`PR`'da `ruff`, `pytest` **ve canlı `postgres:16-alpine` service container** üzerinde yıldız şema + 4 SQL KPI görünümü doğrulaması (`.github/workflows/ci.yml`) otomatik çalışır.
 
 ---
 
@@ -150,20 +172,25 @@ docker compose up -d
 
 ```text
 insurance-pricing-bi-platform/
+├── .github/workflows/ci.yml        # Ruff, pytest & PostgreSQL 16 CI pipeline
+├── .streamlit/config.toml          # Kurumsal Streamlit tema & sunucu ayarları
 ├── app/
-│   └── streamlit_app.py            # İnteraktif fiyatlandırma, SQL KPI & SHAP arayüzü
+│   └── streamlit_app.py            # 5 sekmeli Pricing, BI, What-If, Governance & SHAP UI
 ├── bi/
 │   ├── dax_measures.md             # Power BI DAX ölçüleri ve yıldız şema rehberi
+│   ├── POWERBI_BUILD_CHECKLIST.md  # 5 dakikalık .pbix oluşturma rehberi
 │   └── screenshots/                # 3 yönetici KPI dashboard PNG çıktısı
 ├── data/                           # Ham/işlenmiş veri (gitignore'da)
 ├── notebooks/
 │   └── 01_eda_fremtpl2.ipynb       # Keşifsel veri analizi (EDA)
 ├── reports/
-│   ├── figures/                    # 5 SHAP ve Decile Lift PNG grafiği
+│   ├── figures/                    # 8 SHAP, Lift, Double-Lift, Lorenz & Governance PNG
 │   ├── faz1_etl_report.md          # Veri kalitesi & SQL KPI raporu
-│   ├── faz2_modeling_report.md     # Model karşılaştırma & SHAP raporu
+│   ├── faz2_modeling_report.md     # Model karşılaştırma, Tweedie, CV & SHAP raporu
 │   ├── faz3_bi_report.md           # BI CSV export & dashboard raporu
-│   ├── model_metrics.json          # Gerçek JSON metrikler
+│   ├── v1_1_governance_report.md   # PSI/CSI drift, kalibrasyon & SIU Fraud raporu
+│   ├── model_metrics.json          # Gerçek model JSON metrikleri
+│   ├── governance_metrics.json     # Gerçek drift/kalibrasyon/fraud JSON metrikleri
 │   ├── shap_top_features.json      # Gerçek top-10 SHAP önem skorları
 │   └── PROGRESS.md                 # Kalıcı proje ilerleme günlüğü
 ├── sql/
@@ -173,15 +200,19 @@ insurance-pricing-bi-platform/
 │   ├── config.py                   # Sabitler, yollar ve DB bağlantısı
 │   ├── data_loader.py              # OpenML freMTPL2 & sentetik veri üretici
 │   ├── etl.py                      # Temizleme, mutabakat & DW yükleyici
-│   ├── train.py                    # Veri sızıntısız GLM/RF/XGBoost eğitimi
-│   ├── explain.py                  # Global/lokal SHAP & Decile Lift grafikleri
+│   ├── train.py                    # GLM/RF/XGBoost, Tweedie, Large-Loss, CV & Lift
+│   ├── explain.py                  # SHAP, Decile Lift, Double-Lift & Lorenz grafikleri
+│   ├── monitoring.py               # PSI/CSI drift, A/E kalibrasyon & SIU Fraud Triage
+│   ├── simulator.py                # What-If tarife ve fiyat elastikiyeti simülatörü
 │   ├── scoring.py                  # Canlı poliçe skorlama & lokal SHAP
 │   ├── bi_export.py                # Power BI CSV export & PNG dashboard renderer
+│   ├── verify_postgres.py          # Canlı PostgreSQL 16 şema & KPI doğrulayıcı
 │   └── pipeline.py                 # Tek komut uçtan uca orkestratör
 ├── tests/
 │   ├── test_etl_sql.py             # ETL, FK ve SQL KPI doğrulama testleri
 │   ├── test_ml_xai.py              # Modelleme, serileştirme & SHAP testleri
 │   ├── test_bi_export.py           # DAX dokümanı, BI CSV & PNG testleri
+│   ├── test_v1_1_upgrades.py       # Tweedie, PSI/CSI, Fraud & Simulator testleri
 │   └── test_app_e2e.py             # Uçtan uca pipeline & Streamlit AppTest
 ├── docker-compose.yml              # Yerel PostgreSQL 16 servisi
 ├── requirements.txt

@@ -13,14 +13,18 @@ from src.explain import explain_single_policy
 
 
 def load_pricing_models(models_dir: Path = MODELS_DIR) -> dict:
-    """Load persisted XGBoost and GLM frequency/severity pricing pipelines."""
+    """Load persisted XGBoost, Tweedie, and GLM frequency/severity pricing pipelines."""
     models_dir = Path(models_dir)
-    return {
+    models = {
         "freq_xgboost": joblib.load(models_dir / "freq_xgboost.joblib"),
         "sev_xgboost": joblib.load(models_dir / "sev_xgboost.joblib"),
         "freq_glm": joblib.load(models_dir / "freq_glm.joblib"),
         "sev_glm": joblib.load(models_dir / "sev_glm.joblib"),
     }
+    tweedie_path = models_dir / "pp_tweedie_xgboost.joblib"
+    if tweedie_path.exists():
+        models["pp_tweedie_xgboost"] = joblib.load(tweedie_path)
+    return models
 
 
 def _classify_risk_tier(pure_premium: float, portfolio_avg: float) -> str:
@@ -65,7 +69,7 @@ def score_policy(
 
     local_shap_df, local_base_value = explain_single_policy(models["freq_xgboost"], policy_df)
 
-    return {
+    result = {
         "xgboost": {
             "frequency": xgb_freq,
             "claim_probability": xgb_prob,
@@ -87,3 +91,12 @@ def score_policy(
         "local_shap_df": local_shap_df,
         "local_base_value": local_base_value,
     }
+    if "pp_tweedie_xgboost" in models:
+        tw_pp = float(np.clip(models["pp_tweedie_xgboost"].predict(policy_df)[0], 1e-4, None))
+        tw_exp_loss = tw_pp * exposure
+        result["xgboost_tweedie"] = {
+            "pure_premium": tw_pp,
+            "expected_loss": tw_exp_loss,
+            "technical_quote": tw_exp_loss / (1.0 - expense_loading),
+        }
+    return result

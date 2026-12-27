@@ -87,3 +87,22 @@ Bu dosya; seanslar boyunca tamamlanan kilometre taşlarını, mimari kararları,
   - `pytest -v`: `9 passed, 2 warnings in 11.80s` (izole E2E + Streamlit `AppTest` dahil)
   - Test izolasyonu doğrulaması: `reports/model_metrics.json` `total_policies=678013`, `reports/shap_top_features.json` `n_freq_sample=2000`.
   - Bağımsız `@verifier`: 6 README bölümü PASS, metrik/SHAP paritesi PASS, 8 görsel yolu PASS, sır/credential taraması PASS, test hijyeni PASS.
+
+---
+
+## [2026-12-27 15:10] — v1.1 Yükseltme: Aktüeryal Derinlik, Governance/Fraud, What-If & PostgreSQL 16 CI
+- **Durum:** Tamamlandı
+- **Değişen / Oluşturulan Dosyalar:**
+  - `CONST.md`, `AGENTS.md`, `backlog.md`, `backlog-log.md`, `README.md`, `src/config.py`
+  - `src/train.py`, `src/explain.py`, `src/monitoring.py`, `src/simulator.py`, `src/scoring.py`, `src/pipeline.py`, `src/verify_postgres.py`
+  - `.github/workflows/ci.yml`, `.streamlit/config.toml`, `bi/POWERBI_BUILD_CHECKLIST.md`
+  - `app/streamlit_app.py` (5 sekme + tek tık demo bootstrap)
+  - `tests/test_v1_1_upgrades.py`, `tests/test_ml_xai.py`, `tests/test_app_e2e.py`
+  - `reports/faz2_modeling_report.md`, `reports/v1_1_governance_report.md`, `reports/model_metrics.json`, `reports/governance_metrics.json`
+  - `reports/figures/double_lift_glm_vs_xgb.png`, `lorenz_gini_curves.png`, `governance_psi_and_calibration.png`
+- **Doğrulama Çıktıları:**
+  - `ruff check src tests app`: `All checks passed!`
+  - `pytest -v`: `12 passed, 2 warnings in 14.36s`
+  - Tam `freMTPL2`: `XGBoost Calibrated (Large-Loss + Balance)` TweedieDev **`75.3467`**, Norm. Gini **`0.3490`**; 5-Fold CV `xgboost_poisson` ROC-AUC **`0.70630 ± 0.00397`**; 2023→2024 Score PSI `0.00003` (`Stable`), Stress Score PSI `2.41643` (`Significant Drift`); SIU High Priority **`465`** vaka (`€23,105,743.18`).
+  - Bağımsız `@verifier`: **PASS** (0 tutarsızlık, 11/11 PNG diskte, 0 sır, 0 skip/mock).
+- **Rapor:** [v1_1_governance_report.md](v1_1_governance_report.md)

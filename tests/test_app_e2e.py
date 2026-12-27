@@ -43,7 +43,7 @@ def test_full_pipeline_synthetic_end_to_end_isolated(tmp_path: Path) -> None:
     assert (models_dir / "freq_xgboost.joblib").exists()
     assert (models_dir / "sev_xgboost.joblib").exists()
     assert (models_dir / "model_metrics.json").exists()
-    assert len(list(figures_dir.glob("*.png"))) == 5
+    assert len(list(figures_dir.glob("*.png"))) == 8
     assert len(list(screenshots_dir.glob("*.png"))) == 3
     assert len(list(csv_dir.glob("*.csv"))) == 7
 
