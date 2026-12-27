@@ -10,7 +10,8 @@ from app.theme import (
     DARK_THEME,
     LIGHT_THEME,
     build_theme_css,
-    render_hero_html,
+    render_data_table_html,
+    render_header_html,
     render_kpi_grid_html,
     render_quote_cards_html,
 )
@@ -106,12 +107,14 @@ def test_theme_css_and_html_builders() -> None:
         css = build_theme_css(theme)
         assert theme["canvas"] in css
         assert theme["card"] in css
-        hero = render_hero_html(theme, is_dark, False, "678,013")
-        assert "Insurance Pricing" in hero
+        header = render_header_html(theme, is_dark, False, "678,013")
+        assert "Insurance Pricing" in header
         kpis = render_kpi_grid_html(sample_cards, theme)
         assert "678,013" in kpis and "94.19%" in kpis
         quotes = render_quote_cards_html(sample_scored, 1.0, 0.25, theme)
-        assert "GLM Baseline" in quotes and "XGBoost 2-Aşamalı" in quotes and "XGBoost Tweedie" in quotes
+        assert "GLM Two-Stage" in quotes and "XGBoost Two-Stage" in quotes and "XGBoost Tweedie" in quotes
+        tbl = render_data_table_html(["Model", "Status"], [["XGBoost", "Stable"]], theme, right_align_cols=set())
+        assert "XGBoost" in tbl and "Stable" in tbl
 
 
 def test_streamlit_app_smoke_renders_without_exception() -> None:

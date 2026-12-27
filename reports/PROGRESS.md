@@ -141,3 +141,10 @@ Bu dosya; seanslar boyunca tamamlanan kilometre taşlarını, mimari kararları,
 - **Durum:** Tamamlandı
 - **Benchmark:** `akur8.com` (koyu lacivert/camgöbeği kurumsal aktüeryal hero, trust pill'ler) ve `sigortam.net` (3'lü karşılaştırmalı teklif kartları, vurgulu önerilen kart, sıcak turuncu rozetler, Inter tipografi).
 - **Değişen / Oluşturulan Dosyalar:** `app/theme.py` (LIGHT/DARK token + CSS + HTML kart bileşenleri + `style_plotly_fig`), `app/streamlit_app.py` (Karanlık Mod toggle, 3 hızlı risk profili, kırpılmasız KPI/Teklif kartları, 5 sekmede tam tema uyumu), `.streamlit/config.toml`, `tests/test_app_e2e.py`.
+
+---
+
+## [2026-12-27 16:53] — Bespoke Editorial UI Refactor (Zero Emoji & 100% Native Plotly)
+- **Durum:** Tamamlandı
+- **Değişen Dosyalar:** `app/theme.py`, `app/streamlit_app.py`, `tests/test_app_e2e.py`.
+- **Özet:** Tüm emojiler ve gömülü statik PNG ekran görüntüleri kaldırıldı; `Plus Jakarta Sans` + `Inter` + `JetBrains Mono` tipografi, minimal SVG marka işareti, tek satır editoryal başlık, tüm 5 sekmede %100 canlı interaktif Light/Dark Plotly grafikleri ve temalı HTML tablolar (`render_data_table_html`) ile gerçek ürün görünümüne geçildi.
