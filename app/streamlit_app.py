@@ -432,15 +432,20 @@ def main() -> None:
 
         r3a, r3b = st.columns(2)
         with r3a:
+            freq_scale = (
+                [[0.0, theme["surface"]], [0.45, "#1E3A8A"], [1.0, "#60A5FA"]]
+                if dark_mode
+                else [[0.0, "#F1F5F9"], [0.45, "#60A5FA"], [1.0, "#1E3A8A"]]
+            )
             fig_hf = go.Figure(
                 go.Heatmap(
                     z=freq_piv.to_numpy(dtype=float),
                     x=bm_order,
                     y=age_order,
-                    colorscale="Blues",
+                    colorscale=freq_scale,
                     text=np.round(freq_piv.to_numpy(dtype=float), 1),
                     texttemplate="%{text}%",
-                    textfont={"family": "JetBrains Mono, monospace", "size": 11},
+                    textfont={"family": "JetBrains Mono, monospace", "size": 11, "color": theme["text"]},
                 )
             )
             fig_hf.update_layout(title="Risk Matrix: Claim Frequency (%)", xaxis_title="Bonus-Malus Band", yaxis_title="Driver Age")

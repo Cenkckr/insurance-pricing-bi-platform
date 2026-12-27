@@ -176,31 +176,36 @@ p, span, label, li {{
 }}
 
 /* Bulletproof Dark & Light Native Inputs / Selectboxes / Dropdowns */
-[data-testid="stSelectbox"] > div,
-[data-testid="stSelectbox"] div[data-baseweb="select"],
-[data-testid="stSelectbox"] div[data-baseweb="select"] > div,
-[data-testid="stSelectbox"] div[data-baseweb="select"] > div > div,
-[data-testid="stMultiSelect"] div[data-baseweb="select"],
-[data-testid="stMultiSelect"] div[data-baseweb="select"] > div,
+[data-testid="stSelectbox"] div,
+[data-testid="stMultiSelect"] div,
 [data-baseweb="select"],
-[data-baseweb="select"] > div,
+[data-baseweb="select"] div,
 [data-baseweb="input"],
 [data-baseweb="input"] > div,
+[data-baseweb="base-input"],
 [data-testid="stNumberInputContainer"],
 [data-testid="stNumberInputContainer"] > div {{
     background-color: {t["surface"]} !important;
     background: {t["surface"]} !important;
     border-color: {t["border"]} !important;
     color: {t["text"]} !important;
+}}
+[data-testid="stSelectbox"] div[data-baseweb="select"],
+[data-testid="stMultiSelect"] div[data-baseweb="select"],
+[data-testid="stNumberInputContainer"] {{
+    border: 1px solid {t["border"]} !important;
     border-radius: 7px !important;
 }}
 [data-testid="stSelectbox"] span,
 [data-testid="stSelectbox"] input,
-[data-testid="stSelectbox"] div[data-baseweb="select"] *,
+[data-testid="stSelectbox"] p,
+[data-testid="stMultiSelect"] input,
+[data-baseweb="select"] *,
 [data-baseweb="input"] input,
 [data-testid="stNumberInputContainer"] input {{
     color: {t["text"]} !important;
     -webkit-text-fill-color: {t["text"]} !important;
+    caret-color: {t["text"]} !important;
 }}
 [data-testid="stSelectbox"] svg,
 [data-testid="stMultiSelect"] svg,
@@ -224,10 +229,14 @@ p, span, label, li {{
     background-color: {t["surface"]} !important;
     color: {t["primary"]} !important;
 }}
-[data-testid="stMultiSelect"] [data-baseweb="tag"] {{
+[data-testid="stMultiSelect"] span[data-baseweb="tag"] {{
     background-color: {t["info_bg"]} !important;
-    border: 1px solid {t["border"]} !important;
+    border: 1px solid {t["primary"]} !important;
     color: {t["primary"]} !important;
+}}
+[data-testid="stMultiSelect"] span[data-baseweb="tag"] span {{
+    color: {t["text"]} !important;
+    -webkit-text-fill-color: {t["text"]} !important;
 }}
 [data-testid="stExpander"] {{
     background-color: {t["card"]} !important;
@@ -366,6 +375,15 @@ p, span, label, li {{
 .ed-disclosure strong {{
     color: {t["muted"]} !important;
     font-weight: 600;
+}}
+.ed-disclosure code {{
+    background-color: {t["surface"]} !important;
+    color: {t["primary"]} !important;
+    border: 1px solid {t["border"]} !important;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
 }}
 
 /* Section Headers */
