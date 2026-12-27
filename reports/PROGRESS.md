@@ -71,3 +71,19 @@ Bu dosya; seanslar boyunca tamamlanan kilometre taşlarını, mimari kararları,
   - `pytest -v`: `7 passed, 1 warning in 5.33s`
   - `python -m src.bi_export --report reports/faz3_bi_report.md`: `7` CSV export (`data/processed/bi_export/`), `3` PNG (`bi/screenshots/`) — görsel QA yapıldı, eksen çakışması ve `R82` etiket boşluğu düzeltilip yeniden render edildi.
 - **Rapor:** [faz3_bi_report.md](faz3_bi_report.md)
+
+---
+
+## [2026-12-27 14:54] — Faz 4: Ürünleştirme, Streamlit, E2E Testler, README & `@verifier`
+- **Durum:** Tamamlandı
+- **Değişen / Oluşturulan Dosyalar:**
+  - `AGENTS.md`, `backlog.md`, `backlog-log.md`, `README.md`
+  - `src/etl.py`, `src/train.py`, `src/explain.py` (test izolasyonu iyileştirmeleri)
+  - `src/scoring.py`, `src/pipeline.py`, `app/streamlit_app.py`, `tests/test_app_e2e.py`
+  - `reports/model_metrics.json`, `reports/shap_top_features.json` (gerçek `freMTPL2` metrikleri geri yüklendi)
+- **Doğrulama Çıktıları:**
+  - Faz 3 (`92972ce`) GitHub `origin/main` dalına push edildi.
+  - `ruff check src tests app`: `All checks passed!`
+  - `pytest -v`: `9 passed, 2 warnings in 11.80s` (izole E2E + Streamlit `AppTest` dahil)
+  - Test izolasyonu doğrulaması: `reports/model_metrics.json` `total_policies=678013`, `reports/shap_top_features.json` `n_freq_sample=2000`.
+  - Bağımsız `@verifier`: 6 README bölümü PASS, metrik/SHAP paritesi PASS, 8 görsel yolu PASS, sır/credential taraması PASS, test hijyeni PASS.

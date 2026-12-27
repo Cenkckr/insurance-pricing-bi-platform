@@ -10,7 +10,7 @@
 ## 📝 Canlı Çalışma Notları (Active Workspace Log)
 *(Aktif görev yürütülürken buraya yazılır; görev doğrulanıp kapanınca aşağıdaki 4 satıra sıfırlanır)*
 
-- **Son Tamamlanan Görev:** Faz 3 — Power BI DAX, BI Export & Yönetici KPI Görselleri (2026-12-27 14:46)
-- **Son Güncelleme:** 2026-12-27 14:46
-- **Doğrulama Özeti:** `pytest -v` 7/7 geçti, `ruff` 0 hata; 7 CSV ve görsel QA'dan geçmiş 3 yönetici PNG (`bi/screenshots/`) üretildi (`reports/faz3_bi_report.md`).
+- **Son Tamamlanan Görev:** Faz 4 — Ürünleştirme (Streamlit, Pipeline, E2E Testler, 6 Başlıklı `README.md`, `@verifier`) (2026-12-27 14:54)
+- **Son Güncelleme:** 2026-12-27 14:54
+- **Doğrulama Özeti:** `pytest -v` 9/9 geçti (`11.80s`), `ruff check src tests app` 0 hata, `@verifier` tüm kontroller PASS, test izolasyonu doğrulandı (`total_policies: 678013`).
 - **Durum:** Hazır / Temiz

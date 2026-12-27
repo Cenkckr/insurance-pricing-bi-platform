@@ -21,10 +21,11 @@ Ajanlar aşağıdaki doğrulama ve geliştirme komutlarını kullanıcı onayı 
 - **etl (synthetic):** `.\.venv\Scripts\python.exe -m src.etl --mode synthetic`
 - **train:** `.\.venv\Scripts\python.exe -m src.train --report reports/faz2_modeling_report.md`
 - **explain:** `.\.venv\Scripts\python.exe -m src.explain --report reports/faz2_modeling_report.md`
+- **pipeline (full):** `.\.venv\Scripts\python.exe -m src.pipeline --mode real`
 - **bi:** `.\.venv\Scripts\python.exe -m src.bi_export --report reports/faz3_bi_report.md`
 - **dev:** `.\.venv\Scripts\streamlit.exe run app/streamlit_app.py`
 - **test:** `.\.venv\Scripts\python.exe -m pytest -v`
-- **lint:** `.\.venv\Scripts\ruff.exe check src tests`
+- **lint:** `.\.venv\Scripts\ruff.exe check src tests app`
 
 ---
 

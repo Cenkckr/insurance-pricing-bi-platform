@@ -12,7 +12,6 @@ from sqlalchemy import create_engine, text
 
 from src.config import (
     CLAIM_NB_CAP,
-    DATA_PROCESSED_DIR,
     DATA_RAW_DIR,
     EXPOSURE_CAP,
     MODELING_DATASET_PATH,
@@ -455,6 +454,7 @@ def run_etl(
     n_synthetic: int = SYNTHETIC_DEFAULT_N,
     report_path: Path | None = None,
     export_bi_csv_dir: Path | None = None,
+    modeling_output_path: Path | None = MODELING_DATASET_PATH,
     force_download: bool = False,
 ) -> tuple[dict, dict[str, pd.DataFrame]]:
     """Run full ETL pipeline from raw load to SQL star schema and KPI verification."""
@@ -469,8 +469,10 @@ def run_etl(
     tables = build_star_schema_tables(clean_df)
 
     # Save modeling dataset for Faz 2
-    DATA_PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
-    clean_df.to_parquet(MODELING_DATASET_PATH, index=False)
+    if modeling_output_path is not None:
+        modeling_output_path = Path(modeling_output_path)
+        modeling_output_path.parent.mkdir(parents=True, exist_ok=True)
+        clean_df.to_parquet(modeling_output_path, index=False)
 
     # Optional CSV export for Power BI Desktop import
     if export_bi_csv_dir is not None:

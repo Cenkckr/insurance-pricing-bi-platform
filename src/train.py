@@ -382,6 +382,7 @@ def train_all_models(
     df: pd.DataFrame,
     models_dir: Path = MODELS_DIR,
     report_path: Path | None = None,
+    metrics_output_path: Path | None = None,
     seed: int = RANDOM_SEED,
 ) -> dict:
     """Train, evaluate, and persist frequency & severity models with strict zero leakage."""
@@ -480,8 +481,10 @@ def train_all_models(
 
     metrics_json = json.dumps(results, indent=2)
     (models_dir / "model_metrics.json").write_text(metrics_json, encoding="utf-8")
-    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
-    (REPORTS_DIR / "model_metrics.json").write_text(metrics_json, encoding="utf-8")
+    if metrics_output_path is not None:
+        metrics_output_path = Path(metrics_output_path)
+        metrics_output_path.parent.mkdir(parents=True, exist_ok=True)
+        metrics_output_path.write_text(metrics_json, encoding="utf-8")
 
     if report_path is not None:
         _write_modeling_report(Path(report_path), results)
@@ -507,6 +510,7 @@ def main() -> None:
         df=df,
         models_dir=Path(args.models_dir),
         report_path=Path(args.report) if args.report else None,
+        metrics_output_path=REPORTS_DIR / "model_metrics.json" if not args.fast_synthetic else None,
     )
     print(f"Training complete: {results['metadata']['train_policies']:,} train / {results['metadata']['test_policies']:,} test policies.")
     for name, m in results["frequency_models"].items():

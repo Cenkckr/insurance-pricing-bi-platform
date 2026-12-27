@@ -199,6 +199,7 @@ def generate_xai_artifacts(
     models_dir: Path = MODELS_DIR,
     figures_dir: Path = FIGURES_DIR,
     report_path: Path | None = None,
+    shap_summary_path: Path | None = None,
     n_shap: int = 2000,
     seed: int = RANDOM_SEED,
 ) -> dict:
@@ -270,8 +271,12 @@ def generate_xai_artifacts(
         "frequency_top_features": _top_features_table(f_shap, f_names, top_k=10),
         "severity_top_features": _top_features_table(s_shap, s_names, top_k=10),
     }
-    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
-    (REPORTS_DIR / "shap_top_features.json").write_text(json.dumps(top_summary, indent=2), encoding="utf-8")
+    summary_json = json.dumps(top_summary, indent=2)
+    (figures_dir / "shap_top_features.json").write_text(summary_json, encoding="utf-8")
+    if shap_summary_path is not None:
+        shap_summary_path = Path(shap_summary_path)
+        shap_summary_path.parent.mkdir(parents=True, exist_ok=True)
+        shap_summary_path.write_text(summary_json, encoding="utf-8")
 
     if report_path is not None:
         _append_xai_section(
@@ -300,6 +305,7 @@ def main() -> None:
         models_dir=Path(args.models_dir),
         figures_dir=Path(args.figures_dir),
         report_path=Path(args.report) if args.report else None,
+        shap_summary_path=REPORTS_DIR / "shap_top_features.json",
         n_shap=args.n_shap,
     )
     print(f"SHAP artifacts generated (freq n={summary['n_freq_sample']:,}, sev n={summary['n_sev_sample']:,}).")
